@@ -54,12 +54,6 @@
   <data name="AutoVotedForNomination" xml:space="preserve">
     <value>Votre vote a été automatiquement attribué à votre carte nominée : {0}. Tapez !revote pour le modifier.</value>
   </data>
-  <data name="RtvVoteResults" xml:space="preserve">
-    <value>Vote de carte rock the vote terminé - résultats</value>
-  </data>
-  <data name="EndOfMapVoteResults" xml:space="preserve">
-    <value>Vote de fin de carte terminé - résultats</value>
-  </data>
   <data name="MapNotFound" xml:space="preserve">
     <value>Aucune carte disponible ne correspond à '{0}'.</value>
   </data>
@@ -83,12 +77,6 @@
   </data>
   <data name="YouVotedFor" xml:space="preserve">
     <value>Vous avez voté pour {0}.</value>
-  </data>
-  <data name="VoteResult" xml:space="preserve">
-    <value>  {0} : {1} vote(s)</value>
-  </data>
-  <data name="NoVotes" xml:space="preserve">
-    <value>Personne n'a voté, la prochaine carte est choisie au hasard.</value>
   </data>
   <data name="NextMapChosen" xml:space="preserve">
     <value>La prochaine carte sera {0}.</value>

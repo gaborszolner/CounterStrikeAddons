@@ -60,12 +60,6 @@
   <data name="AutoVotedForNomination" xml:space="preserve">
     <value>Your vote was automatically cast for your nominated map: {0}. Type !revote to change it.</value>
   </data>
-  <data name="RtvVoteResults" xml:space="preserve">
-    <value>Rock the vote map vote ended - results</value>
-  </data>
-  <data name="EndOfMapVoteResults" xml:space="preserve">
-    <value>End of map vote ended - results</value>
-  </data>
   <!-- {0}=map name or filter -->
   <data name="MapNotFound" xml:space="preserve">
     <value>No available map matches '{0}'.</value>
@@ -95,12 +89,6 @@
     <value>You voted for {0}.</value>
   </data>
   <!-- {0}=map, {1}=vote count -->
-  <data name="VoteResult" xml:space="preserve">
-    <value>  {0}: {1} vote(s)</value>
-  </data>
-  <data name="NoVotes" xml:space="preserve">
-    <value>Nobody voted, the next map is chosen randomly.</value>
-  </data>
   <!-- {0}=map -->
   <data name="NextMapChosen" xml:space="preserve">
     <value>The next map will be {0}.</value>

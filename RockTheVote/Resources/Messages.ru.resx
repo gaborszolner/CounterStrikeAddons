@@ -54,12 +54,6 @@
   <data name="AutoVotedForNomination" xml:space="preserve">
     <value>Ваш голос автоматически отдан за номинированную вами карту: {0}. Введите !revote, чтобы изменить его.</value>
   </data>
-  <data name="RtvVoteResults" xml:space="preserve">
-    <value>Голосование за карту (RTV) завершено - результаты</value>
-  </data>
-  <data name="EndOfMapVoteResults" xml:space="preserve">
-    <value>Голосование в конце карты завершено - результаты</value>
-  </data>
   <data name="MapNotFound" xml:space="preserve">
     <value>Нет доступной карты, соответствующей '{0}'.</value>
   </data>
@@ -83,12 +77,6 @@
   </data>
   <data name="YouVotedFor" xml:space="preserve">
     <value>Вы проголосовали за {0}.</value>
-  </data>
-  <data name="VoteResult" xml:space="preserve">
-    <value>  {0}: {1} голос(ов)</value>
-  </data>
-  <data name="NoVotes" xml:space="preserve">
-    <value>Никто не проголосовал, следующая карта выбрана случайно.</value>
   </data>
   <data name="NextMapChosen" xml:space="preserve">
     <value>Следующая карта: {0}.</value>

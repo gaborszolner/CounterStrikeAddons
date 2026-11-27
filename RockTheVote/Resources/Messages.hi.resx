@@ -54,12 +54,6 @@
   <data name="AutoVotedForNomination" xml:space="preserve">
     <value>आपका वोट अपने-आप आपके नामांकित मैप {0} को दिया गया। बदलने के लिए !revote लिखें।</value>
   </data>
-  <data name="RtvVoteResults" xml:space="preserve">
-    <value>रॉक द वोट मैप वोटिंग समाप्त - परिणाम</value>
-  </data>
-  <data name="EndOfMapVoteResults" xml:space="preserve">
-    <value>मैप के अंत की वोटिंग समाप्त - परिणाम</value>
-  </data>
   <data name="MapNotFound" xml:space="preserve">
     <value>'{0}' से मेल खाता कोई उपलब्ध मैप नहीं है।</value>
   </data>
@@ -83,12 +77,6 @@
   </data>
   <data name="YouVotedFor" xml:space="preserve">
     <value>आपने {0} के लिए वोट किया।</value>
-  </data>
-  <data name="VoteResult" xml:space="preserve">
-    <value>  {0}: {1} वोट</value>
-  </data>
-  <data name="NoVotes" xml:space="preserve">
-    <value>किसी ने वोट नहीं किया, अगला मैप यादृच्छिक रूप से चुना गया।</value>
   </data>
   <data name="NextMapChosen" xml:space="preserve">
     <value>अगला मैप {0} होगा।</value>

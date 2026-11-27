@@ -44,6 +44,7 @@ namespace RockTheVote
         private static bool _mapChangeScheduled = false;
         private static List<string> _voteOptions = [];
         private static readonly Dictionary<ulong, (string Map, long Order)> _mapVotes = [];
+        private static readonly List<(ChatMenuOption Option, string Map)> _voteMenuOptions = [];
         private static long _voteSequence = 0;
         private static CounterStrikeSharp.API.Modules.Timers.Timer? _voteTimer = null;
 
@@ -75,6 +76,7 @@ namespace RockTheVote
             _nominatedMaps.Clear();
             _rtvPlayers.Clear();
             _mapVotes.Clear();
+            _voteMenuOptions.Clear();
             _voteOptions = [];
             _voteInProgress = false;
             _voteTimer = null;
@@ -403,6 +405,7 @@ namespace RockTheVote
             _voteInProgress = true;
             _voteOptions = options;
             _mapVotes.Clear();
+            _voteMenuOptions.Clear();
             _voteSequence = 0;
 
             // Nomination votes are cast at vote start, so they count as the earliest votes
@@ -521,7 +524,7 @@ namespace RockTheVote
 
                 foreach (var map in _voteOptions)
                 {
-                    menu.AddMenuOption(map, (controller, _) =>
+                    var option = menu.AddMenuOption(FormatVoteOption(map, _mapVotes.Values), (controller, _) =>
                     {
                         if (!_voteInProgress || !controller.IsValid)
                             return;
@@ -530,8 +533,10 @@ namespace RockTheVote
                         if (!_mapVotes.TryGetValue(controller.SteamID, out var existing) || !existing.Map.Equals(map, StringComparison.OrdinalIgnoreCase))
                             _mapVotes[controller.SteamID] = (map, ++_voteSequence);
                         controller.PrintToChat($"{PluginPrefix} {Msg.Get("YouVotedFor", map)}");
+                        RefreshVoteMenuLabels();
                         EndMapVoteIfAllVoted();
                     });
+                    _voteMenuOptions.Add((option, map));
                 }
 
                 OpenSixMapMenu(player, menu);
@@ -553,9 +558,23 @@ namespace RockTheVote
             if (_mapVotes.Remove(player.SteamID))
             {
                 player.PrintToChat($"{PluginPrefix} {Msg.Get("VoteRemoved")}");
+                RefreshVoteMenuLabels();
             }
 
             ShowVoteMenu(player);
+        }
+
+        public static string FormatVoteOption(string map, IEnumerable<(string Map, long Order)> votes)
+        {
+            int count = votes.Count(v => v.Map.Equals(map, StringComparison.OrdinalIgnoreCase));
+            return count > 0 ? $"{map} ({count})" : map;
+        }
+
+        // Open menus redraw every tick from the option text, so updating it shows live vote counts
+        private static void RefreshVoteMenuLabels()
+        {
+            foreach (var (option, map) in _voteMenuOptions)
+                option.Text = FormatVoteOption(map, _mapVotes.Values);
         }
 
         private void EndMapVote()
@@ -582,26 +601,18 @@ namespace RockTheVote
             string winner;
             int maxVotes = results.Values.DefaultIfEmpty(0).Max();
 
-            string resultsHeader = Msg.Get(_isRtvVote ? "RtvVoteResults" : "EndOfMapVoteResults");
-            Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}=== {resultsHeader} ==={ChatColors.Default}");
-
             if (maxVotes == 0)
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("NoVotes")}");
                 winner = _voteOptions[Random.Shared.Next(_voteOptions.Count)];
             }
             else
             {
-                foreach (var result in results.Where(r => r.Value > 0).OrderByDescending(r => r.Value))
-                {
-                    Server.PrintToChatAll(Msg.Get("VoteResult", result.Key, result.Value));
-                }
-
                 var winners = GetWinningMaps(_mapVotes.Values.Where(v => results.ContainsKey(v.Map)));
                 winner = winners[Random.Shared.Next(winners.Count)];
             }
 
             _mapVotes.Clear();
+            _voteMenuOptions.Clear();
             _voteOptions = [];
             SetVoteWinner(winner);
         }
@@ -749,7 +760,8 @@ namespace RockTheVote
             ulong steamId = player.SteamID;
             _rtvPlayers.Remove(steamId);
             _nominatedMaps.Remove(steamId);
-            _mapVotes.Remove(steamId);
+            if (_mapVotes.Remove(steamId))
+                RefreshVoteMenuLabels();
 
             CheckRtvThreshold(steamId);
             EndMapVoteIfAllVoted(steamId);
