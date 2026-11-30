@@ -110,7 +110,7 @@
     <value>Online adminok: </value>
   </data>
   <data name="ConfigsReloaded" xml:space="preserve">
-    <value>Konfigurációk újratöltve.</value>
+    <value>Konfigurációk újratöltve!</value>
   </data>
   <data name="AutoShuffleCurrentDiff" xml:space="preserve">
     <value>Aktuális különbség</value>

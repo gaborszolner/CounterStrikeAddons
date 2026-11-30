@@ -25,5 +25,5 @@
   <data name="CurrentPosition" xml:space="preserve">
     <value>Jelenlegi pozíciód: {0}</value>
   </data>
-  <data name="ConfigsReloaded" xml:space="preserve"><value>Konfigurációk újratöltve.</value></data>
+  <data name="ConfigsReloaded" xml:space="preserve"><value>Konfigurációk újratöltve!</value></data>
 </root>
