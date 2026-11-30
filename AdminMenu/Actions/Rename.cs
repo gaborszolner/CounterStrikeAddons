@@ -8,7 +8,7 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void RenameAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void RenameAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
@@ -35,7 +35,7 @@ namespace AdminMenu
 
                 adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("RenamePrompt", targetPlayer.PlayerName)}");
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
-            });
+            }, filter, Msg.Get("MenuRename"));
         }
 
         private void RenamePlayer(CCSPlayerController adminPlayer, string newName, PendingRenameEntry pendingRename)

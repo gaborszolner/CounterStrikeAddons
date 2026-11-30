@@ -7,12 +7,12 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void SetTeamAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void SetTeamAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
                 ShowTeamMenu(adminPlayer, targetPlayer);
-            });
+            }, filter, Msg.Get("MenuSetTeam"));
         }
 
         private void ShowTeamMenu(CCSPlayerController adminPlayer, CCSPlayerController targetPlayer)

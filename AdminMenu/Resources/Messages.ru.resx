@@ -24,6 +24,9 @@
   <data name="MenuTeamShuffle" xml:space="preserve"><value>Перемешать команды</value></data>
   <data name="MenuBotHandle" xml:space="preserve"><value>Управление ботами</value></data>
   <data name="ChoosePlayer" xml:space="preserve"><value>Выберите игрока</value></data>
+  <data name="ConfirmPlayerAction" xml:space="preserve"><value>Подтвердить {0} для {1}?</value></data>
+  <data name="PlayerNotFound" xml:space="preserve"><value>Не найден подходящий игрок по запросу "{0}".</value></data>
+  <data name="PlayerNoLongerAlive" xml:space="preserve"><value>{0} больше не жив.</value></data>
   <data name="ActionDeniedHigherAdmin" xml:space="preserve"><value>Вы не можете выполнять действия с {0}, так как у него уровень администратора выше.</value></data>
   <data name="PlayerBannedFromServer" xml:space="preserve"><value>{0} забанен на этом сервере. (Имя при бане: {1})</value></data>
   <data name="TypeHelpHint" xml:space="preserve"><value>Введите !help для просмотра доступных команд.</value></data>

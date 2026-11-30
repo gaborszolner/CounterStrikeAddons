@@ -24,6 +24,9 @@
   <data name="MenuTeamShuffle" xml:space="preserve"><value>Takımları karıştır</value></data>
   <data name="MenuBotHandle" xml:space="preserve"><value>Bot menüsü</value></data>
   <data name="ChoosePlayer" xml:space="preserve"><value>Bir oyuncu seçin</value></data>
+  <data name="ConfirmPlayerAction" xml:space="preserve"><value>{1} için {0} onaylansın mı?</value></data>
+  <data name="PlayerNotFound" xml:space="preserve"><value>"{0}" ile eşleşen uygun oyuncu bulunamadı.</value></data>
+  <data name="PlayerNoLongerAlive" xml:space="preserve"><value>{0} artık hayatta değil.</value></data>
   <data name="ActionDeniedHigherAdmin" xml:space="preserve"><value>{0} üzerinde işlem yapamazsınız çünkü daha yüksek admin seviyesine sahip.</value></data>
   <data name="PlayerBannedFromServer" xml:space="preserve"><value>{0} bu sunucudan yasaklandı. (Yasaklanan isim: {1})</value></data>
   <data name="TypeHelpHint" xml:space="preserve"><value>Kullanılabilir komutları görmek için !help yazın.</value></data>

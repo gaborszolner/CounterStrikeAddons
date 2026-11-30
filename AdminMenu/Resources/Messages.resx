@@ -73,6 +73,15 @@
   <data name="ChoosePlayer" xml:space="preserve">
     <value>Choose a player</value>
   </data>
+  <data name="ConfirmPlayerAction" xml:space="preserve">
+    <value>Confirm {0} for {1}?</value>
+  </data>
+  <data name="PlayerNotFound" xml:space="preserve">
+    <value>No eligible player found matching "{0}".</value>
+  </data>
+  <data name="PlayerNoLongerAlive" xml:space="preserve">
+    <value>{0} is no longer alive.</value>
+  </data>
   <!-- {0}=target player name -->
   <data name="ActionDeniedHigherAdmin" xml:space="preserve">
     <value>You cannot perform actions on {0} as they have a higher admin level than you.</value>

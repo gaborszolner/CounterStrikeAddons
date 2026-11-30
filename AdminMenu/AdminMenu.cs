@@ -244,7 +244,8 @@ namespace AdminMenu
         {
             var player = Utilities.GetPlayerFromUserid(@event.Userid);
 
-            if (_pendingRename is not null &&
+            if (player?.AuthorizedSteamID is not null &&
+                _pendingRename is not null &&
                 _pendingRename.Count != 0 &&
                 _pendingRename.ContainsKey(player.AuthorizedSteamID.SteamId2))
             {
@@ -255,6 +256,11 @@ namespace AdminMenu
             if (player is not null && @event?.Text is not null && TryHandleAddMapInput(player, @event.Text))
             {
                 return HookResult.Handled;
+            }
+
+            if (player is not null && player.IsValid && @event?.Text is not null && TryHandlePlayerCommand(player, @event.Text))
+            {
+                return HookResult.Continue;
             }
 
             if (@event?.Text.Trim().ToLower() is "!admin")
@@ -456,15 +462,15 @@ namespace AdminMenu
             var mainMenu = new CenterHtmlMenu(Msg.Get("MainMenuTitle"), this);
             if (adminLevel > 1)
             {
-                mainMenu.AddMenuOption(Msg.Get("MenuBan"), BanAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuKick"), KickAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuKill"), KillAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuSlap"), SlapAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuDropWeapon"), DropWeaponAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuSetTeam"), SetTeamAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuRename"), RenameAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuMute"), MuteAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuUnMute"), UnMuteAction);
+                mainMenu.AddMenuOption(Msg.Get("MenuBan"), (player, _) => BanAction(player));
+                mainMenu.AddMenuOption(Msg.Get("MenuKick"), (player, _) => KickAction(player));
+                mainMenu.AddMenuOption(Msg.Get("MenuKill"), (player, _) => KillAction(player));
+                mainMenu.AddMenuOption(Msg.Get("MenuSlap"), (player, _) => SlapAction(player));
+                mainMenu.AddMenuOption(Msg.Get("MenuDropWeapon"), (player, _) => DropWeaponAction(player));
+                mainMenu.AddMenuOption(Msg.Get("MenuSetTeam"), (player, _) => SetTeamAction(player));
+                mainMenu.AddMenuOption(Msg.Get("MenuRename"), (player, _) => RenameAction(player));
+                mainMenu.AddMenuOption(Msg.Get("MenuMute"), (player, _) => MuteAction(player));
+                mainMenu.AddMenuOption(Msg.Get("MenuUnMute"), (player, _) => UnMuteAction(player));
                 if (File.Exists(_mapListFilePath))
                 {
                     mainMenu.AddMenuOption(Msg.Get("MenuChangeMap"), ChangeMapAction);
@@ -473,8 +479,8 @@ namespace AdminMenu
             if (adminLevel > 2)
             {
                 mainMenu.AddMenuOption(Msg.Get("MenuWeaponRestrict"), WeaponRestrictAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuRespawn"), RespawnAction);
-                mainMenu.AddMenuOption(Msg.Get("MenuSetAdmin"), SetAdminAction);
+                mainMenu.AddMenuOption(Msg.Get("MenuRespawn"), (player, _) => RespawnAction(player));
+                mainMenu.AddMenuOption(Msg.Get("MenuSetAdmin"), (player, _) => SetAdminAction(player));
                 mainMenu.AddMenuOption(Msg.Get("MenuSetHP"), SetHPAction);
                 if (File.Exists(_playerStatFileFullPath))
                 {
@@ -493,30 +499,129 @@ namespace AdminMenu
             MenuManager.OpenCenterHtmlMenu(this, adminPlayer, mainMenu);
         }
 
-        private void ShowPlayerListMenu(CCSPlayerController adminPlayer, bool showOnlyAlive, bool showBots, Action<CCSPlayerController> playerAction)
+        private static readonly Dictionary<string, (int Level, Action<AdminMenu, CCSPlayerController, string> Action)> PlayerCommands =
+            new(StringComparer.OrdinalIgnoreCase)
+            {
+                ["!ban"] = (2, (plugin, player, filter) => plugin.BanAction(player, filter)),
+                ["!kick"] = (2, (plugin, player, filter) => plugin.KickAction(player, filter)),
+                ["!kill"] = (2, (plugin, player, filter) => plugin.KillAction(player, filter)),
+                ["!slap"] = (2, (plugin, player, filter) => plugin.SlapAction(player, filter)),
+                ["!dropweapon"] = (2, (plugin, player, filter) => plugin.DropWeaponAction(player, filter)),
+                ["!setteam"] = (2, (plugin, player, filter) => plugin.SetTeamAction(player, filter)),
+                ["!rename"] = (2, (plugin, player, filter) => plugin.RenameAction(player, filter)),
+                ["!mute"] = (2, (plugin, player, filter) => plugin.MuteAction(player, filter)),
+                ["!unmute"] = (2, (plugin, player, filter) => plugin.UnMuteAction(player, filter)),
+                ["!respawn"] = (3, (plugin, player, filter) => plugin.RespawnAction(player, filter)),
+                ["!setadmin"] = (3, (plugin, player, filter) => plugin.SetAdminAction(player, filter))
+            };
+
+        internal static bool TryParsePlayerCommand(string text, out string command, out string filter, out int minimumLevel)
         {
-            var playerListMenu = new CenterHtmlMenu(Msg.Get("ChoosePlayer"), this);
+            var parts = text.Trim().Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
+            command = parts.Length > 0 ? parts[0].ToLowerInvariant() : string.Empty;
+            filter = parts.Length > 1 ? parts[1].Trim() : string.Empty;
+            minimumLevel = PlayerCommands.TryGetValue(command, out var entry) ? entry.Level : 0;
+            return minimumLevel > 0;
+        }
+
+        private bool TryHandlePlayerCommand(CCSPlayerController adminPlayer, string text)
+        {
+            if (!TryParsePlayerCommand(text, out var command, out var filter, out var minimumLevel))
+                return false;
+
+            if (GetAdminLevel(adminPlayer) < minimumLevel)
+            {
+                adminPlayer.PrintToChat(Msg.Get("NotAdminError"));
+                return true;
+            }
+
+            PlayerCommands[command].Action(this, adminPlayer, filter);
+            return true;
+        }
+
+        internal static IEnumerable<T> FilterPlayers<T>(IEnumerable<T> players, Func<T, string> getName, string filter)
+        {
+            return players.Where(player => getName(player).Contains(filter, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private void ShowPlayerListMenu(CCSPlayerController adminPlayer, bool showOnlyAlive, bool showBots,
+            Action<CCSPlayerController> playerAction, string filter, string actionName, int minimumLevel = 2)
+        {
             int adminPlayerLevel = GetAdminLevel(adminPlayer);
 
-            var players = Utilities
+            var eligiblePlayers = Utilities
                 .GetPlayers()
                 .Where(p => p.IsValid)
                 .Where(p => showBots || !p.IsBot)
                 .Where(p => !showOnlyAlive || p.PawnIsAlive == true)
                 .Where(p => adminPlayerLevel >= GetAdminLevel(p));
+            var players = FilterPlayers(eligiblePlayers, p => p.PlayerName, filter).ToList();
+
+            if (!string.IsNullOrEmpty(filter) && players.Count == 0)
+            {
+                adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("PlayerNotFound", filter)}");
+                return;
+            }
+
+            void SelectPlayer(CCSPlayerController target)
+            {
+                if (!target.IsValid)
+                {
+                    adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("TargetDisconnected")}");
+                    return;
+                }
+                int currentAdminLevel = GetAdminLevel(adminPlayer);
+                if (currentAdminLevel < minimumLevel)
+                {
+                    adminPlayer.PrintToChat(Msg.Get("NotAdminError"));
+                    return;
+                }
+                if (currentAdminLevel < GetAdminLevel(target))
+                {
+                    adminPlayer.PrintToCenter(Msg.Get("ActionDeniedHigherAdmin", target.PlayerName));
+                    return;
+                }
+                if (showOnlyAlive && !target.PawnIsAlive)
+                {
+                    adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("PlayerNoLongerAlive", target.PlayerName)}");
+                    return;
+                }
+                playerAction(target);
+            }
+
+            void ConfirmPlayer(CCSPlayerController target)
+            {
+                if (!target.IsValid)
+                {
+                    adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("TargetDisconnected")}");
+                    return;
+                }
+                var confirmMenu = new CenterHtmlMenu(Msg.Get("ConfirmPlayerAction", actionName, target.PlayerName), this);
+                confirmMenu.AddMenuOption(Msg.Get("Yes"), (controller, _) =>
+                {
+                    MenuManager.GetActiveMenu(controller)?.Close();
+                    SelectPlayer(target);
+                });
+                confirmMenu.AddMenuOption(Msg.Get("No"), (controller, _) => MenuManager.GetActiveMenu(controller)?.Close());
+                MenuManager.OpenCenterHtmlMenu(this, adminPlayer, confirmMenu);
+            }
+
+            if (!string.IsNullOrEmpty(filter) && players.Count == 1)
+            {
+                ConfirmPlayer(players[0]);
+                return;
+            }
+
+            var playerListMenu = new CenterHtmlMenu(Msg.Get("ChoosePlayer"), this);
 
             foreach (var player in players)
             {
                 playerListMenu.AddMenuOption(player.PlayerName, (controller, option) =>
                 {
-                    if (adminPlayerLevel < GetAdminLevel(player))
-                    {
-                        adminPlayer.PrintToCenter(Msg.Get("ActionDeniedHigherAdmin", player.PlayerName));
-                    }
+                    if (!string.IsNullOrEmpty(filter))
+                        ConfirmPlayer(player);
                     else
-                    {
-                        playerAction(player);
-                    }
+                        SelectPlayer(player);
                 });
             }
 

@@ -7,7 +7,7 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void MuteAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void MuteAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
@@ -15,7 +15,7 @@ namespace AdminMenu
                 targetPlayer.VoiceFlags = targetPlayer.VoiceFlags |= VoiceFlags.Muted;
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
                 Logger?.LogInformation($"{PluginPrefix} {targetPlayer.PlayerName} has been muted by {adminPlayer.PlayerName}.");
-            });
+            }, filter, Msg.Get("MenuMute"));
         }
     }
 }

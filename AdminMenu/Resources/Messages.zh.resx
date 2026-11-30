@@ -24,6 +24,9 @@
   <data name="MenuTeamShuffle" xml:space="preserve"><value>随机分队</value></data>
   <data name="MenuBotHandle" xml:space="preserve"><value>机器人菜单</value></data>
   <data name="ChoosePlayer" xml:space="preserve"><value>选择玩家</value></data>
+  <data name="ConfirmPlayerAction" xml:space="preserve"><value>确认对 {1} 执行{0}？</value></data>
+  <data name="PlayerNotFound" xml:space="preserve"><value>未找到与“{0}”匹配的可操作玩家。</value></data>
+  <data name="PlayerNoLongerAlive" xml:space="preserve"><value>{0} 已不再存活。</value></data>
   <data name="ActionDeniedHigherAdmin" xml:space="preserve"><value>你无法对{0}执行操作，因为他们的管理员级别高于你。</value></data>
   <data name="PlayerBannedFromServer" xml:space="preserve"><value>{0}已被封禁。（封禁名：{1}）</value></data>
   <data name="TypeHelpHint" xml:space="preserve"><value>输入!help查看可用命令。</value></data>

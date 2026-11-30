@@ -90,7 +90,13 @@ An in-game admin menu accessible via the `!admin` chat command.
 
 **Admin levels:** There are 3 levels. Admins cannot perform actions on players with a higher admin level than their own.
 
-**Commands:** `!admin`, `!vote`
+**Commands:** `!admin`, `!vote`, `!ban`, `!kick`, `!kill`, `!slap`, `!dropweapon`, `!setteam`, `!rename`, `!mute`, `!unmute`, `!respawn`, `!setadmin`
+
+Player commands accept an optional name or name fragment, for example `!kick Alice Smith`.
+Matching ignores case and respects each action's normal player and admin-level restrictions.
+One match opens a confirmation; multiple matches open a player list followed by a confirmation.
+Without a name, the command opens the usual player list. Actions with additional steps, such as
+ban duration or team selection, continue to show their normal menus after confirmation.
 
 ### Voting
 

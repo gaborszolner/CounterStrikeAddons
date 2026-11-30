@@ -6,14 +6,14 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void DropWeaponAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void DropWeaponAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, true, true, (CCSPlayerController targetPlayer) =>
             {
                 string? weaponName = targetPlayer.Pawn.Value?.WeaponServices?.ActiveWeapon?.Value?.DesignerName;
                 targetPlayer.DropActiveWeapon();
                 Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerDroppedWeapon", targetPlayer.PlayerName, weaponName)}");
-            });
+            }, filter, Msg.Get("MenuDropWeapon"));
         }
     }
 }

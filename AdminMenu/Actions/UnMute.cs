@@ -7,7 +7,7 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void UnMuteAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void UnMuteAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
@@ -15,7 +15,7 @@ namespace AdminMenu
                 targetPlayer.VoiceFlags = targetPlayer.VoiceFlags &= ~VoiceFlags.Muted;
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
                 Logger?.LogInformation($"{PluginPrefix} {targetPlayer.PlayerName} has been unmuted by {adminPlayer.PlayerName}.");
-            });
+            }, filter, Msg.Get("MenuUnMute"));
         }
     }
 }

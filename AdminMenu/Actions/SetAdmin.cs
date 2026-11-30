@@ -7,7 +7,7 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void SetAdminAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void SetAdminAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
@@ -30,7 +30,7 @@ namespace AdminMenu
                 });
                 setAdminMenu.PostSelectAction = PostSelectAction.Close;
                 MenuManager.OpenCenterHtmlMenu(this, adminPlayer, setAdminMenu);
-            });
+            }, filter, Msg.Get("MenuSetAdmin"), 3);
         }
 
         private static void SetAdminLevel(CCSPlayerController adminPlayer, CCSPlayerController targetPlayer, int adminLevel)

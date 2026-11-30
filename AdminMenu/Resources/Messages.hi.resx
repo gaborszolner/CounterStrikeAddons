@@ -24,6 +24,9 @@
   <data name="MenuTeamShuffle" xml:space="preserve"><value>टीम शफल</value></data>
   <data name="MenuBotHandle" xml:space="preserve"><value>बॉट मेनू</value></data>
   <data name="ChoosePlayer" xml:space="preserve"><value>खिलाड़ी चुनें</value></data>
+  <data name="ConfirmPlayerAction" xml:space="preserve"><value>क्या {1} के लिए {0} की पुष्टि करें?</value></data>
+  <data name="PlayerNotFound" xml:space="preserve"><value>"{0}" से मेल खाता कोई योग्य खिलाड़ी नहीं मिला।</value></data>
+  <data name="PlayerNoLongerAlive" xml:space="preserve"><value>{0} अब जीवित नहीं है।</value></data>
   <data name="ActionDeniedHigherAdmin" xml:space="preserve"><value>आप {0} पर कार्रवाई नहीं कर सकते क्योंकि उनका एडमिन स्तर आपसे अधिक है।</value></data>
   <data name="PlayerBannedFromServer" xml:space="preserve"><value>{0} इस सर्वर से बैन किया गया। (बैन नाम: {1})</value></data>
   <data name="TypeHelpHint" xml:space="preserve"><value>उपलब्ध कमांड देखने के लिए !help टाइप करें।</value></data>

@@ -70,6 +70,15 @@
   <data name="ChoosePlayer" xml:space="preserve">
     <value>Válassz játékost</value>
   </data>
+  <data name="ConfirmPlayerAction" xml:space="preserve">
+    <value>Biztosan végrehajtod a(z) {0} műveletet {1} játékoson?</value>
+  </data>
+  <data name="PlayerNotFound" xml:space="preserve">
+    <value>Nem található jogosult játékos ezzel a névrészlettel: "{0}".</value>
+  </data>
+  <data name="PlayerNoLongerAlive" xml:space="preserve">
+    <value>{0} már nem él.</value>
+  </data>
   <data name="ActionDeniedHigherAdmin" xml:space="preserve">
     <value>Nem hajthat végre műveleteket {0} ellen, mert magasabb admin szintje van nálad.</value>
   </data>

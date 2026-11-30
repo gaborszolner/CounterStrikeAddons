@@ -24,6 +24,9 @@
   <data name="MenuTeamShuffle" xml:space="preserve"><value>Mélanger les équipes</value></data>
   <data name="MenuBotHandle" xml:space="preserve"><value>Menu bots</value></data>
   <data name="ChoosePlayer" xml:space="preserve"><value>Choisissez un joueur</value></data>
+  <data name="ConfirmPlayerAction" xml:space="preserve"><value>Confirmer {0} pour {1} ?</value></data>
+  <data name="PlayerNotFound" xml:space="preserve"><value>Aucun joueur éligible ne correspond à "{0}".</value></data>
+  <data name="PlayerNoLongerAlive" xml:space="preserve"><value>{0} n'est plus en vie.</value></data>
   <data name="ActionDeniedHigherAdmin" xml:space="preserve"><value>Vous ne pouvez pas agir sur {0} car il a un niveau admin supérieur au vôtre.</value></data>
   <data name="PlayerBannedFromServer" xml:space="preserve"><value>{0} banni de ce serveur. (Nom banni : {1})</value></data>
   <data name="TypeHelpHint" xml:space="preserve"><value>Tapez !help pour voir les commandes disponibles.</value></data>

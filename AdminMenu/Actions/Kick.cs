@@ -8,7 +8,7 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void KickAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void KickAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
@@ -16,7 +16,7 @@ namespace AdminMenu
                 targetPlayer.Disconnect(NetworkDisconnectionReason.NETWORK_DISCONNECT_KICKED);
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
                 Logger?.LogInformation($"{PluginPrefix} {targetPlayer.PlayerName} has been kicked by {adminPlayer.PlayerName}.");
-            });
+            }, filter, Msg.Get("MenuKick"));
         }
     }
 }

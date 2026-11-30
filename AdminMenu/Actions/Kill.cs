@@ -6,14 +6,14 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void KillAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void KillAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, true, true, (CCSPlayerController targetPlayer) =>
             {
                 Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerKilled", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 targetPlayer.CommitSuicide(true, true);
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
-            });
+            }, filter, Msg.Get("MenuKill"));
         }
     }
 }

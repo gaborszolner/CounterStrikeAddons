@@ -8,7 +8,7 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void SlapAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void SlapAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, true, true, (CCSPlayerController targetPlayer) =>
             {
@@ -25,7 +25,7 @@ namespace AdminMenu
 
                 var newPosition = currentPos + new Vector(0, 0, offsetZ);
                 pawn.Teleport(newPosition, pawn.AbsRotation, null);
-            });
+            }, filter, Msg.Get("MenuSlap"));
         }
     }
 }

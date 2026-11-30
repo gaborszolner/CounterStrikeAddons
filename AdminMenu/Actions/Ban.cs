@@ -11,12 +11,12 @@ namespace AdminMenu
 {
     public partial class AdminMenu : BasePlugin
     {
-        private void BanAction(CCSPlayerController adminPlayer, ChatMenuOption option)
+        private void BanAction(CCSPlayerController adminPlayer, string filter = "")
         {
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
                 ChooseBanTimePlayer(adminPlayer, targetPlayer);
-            });
+            }, filter, Msg.Get("MenuBan"));
         }
 
         private void ChooseBanTimePlayer(CCSPlayerController adminPlayer, CCSPlayerController player)
