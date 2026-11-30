@@ -9,6 +9,6 @@
     <value>Для использования быстрого меню необходимо назначить кнопки.</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>Например, чтобы привязать опцию меню 3 к Numpad 3, введите в консоли: bind kp_3 "3"</value>
+    <value>Например, чтобы привязать опцию меню 3 к Numpad 3, введите в консоли: bind kp_3 "say /3"</value>
   </data>
 </root>

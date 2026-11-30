@@ -9,6 +9,6 @@
     <value>क्विक मेनू उपयोग करने के लिए बटन बाइंड करें।</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>उदाहरण: मेनू विकल्प 3 को Numpad 3 से बाइंड करने के लिए कंसोल में टाइप करें: bind kp_3 "3"</value>
+    <value>उदाहरण: मेनू विकल्प 3 को Numpad 3 से बाइंड करने के लिए कंसोल में टाइप करें: bind kp_3 "say /3"</value>
   </data>
 </root>

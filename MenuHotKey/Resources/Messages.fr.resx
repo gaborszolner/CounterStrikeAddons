@@ -9,6 +9,6 @@
     <value>Pour utiliser le menu rapide, vous devez assigner les touches.</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>Par exemple, pour assigner l'option 3 au Numpad 3, tapez dans la console : bind kp_3 "3"</value>
+    <value>Par exemple, pour assigner l'option 3 au Numpad 3, tapez dans la console : bind kp_3 "say /3"</value>
   </data>
 </root>

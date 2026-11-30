@@ -9,6 +9,6 @@
     <value>Para usar o menu rápido, você precisa associar as teclas.</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>Por exemplo, para associar a opção 3 ao Numpad 3, digite no console: bind kp_3 "3"</value>
+    <value>Por exemplo, para associar a opção 3 ao Numpad 3, digite no console: bind kp_3 "say /3"</value>
   </data>
 </root>

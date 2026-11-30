@@ -9,6 +9,6 @@
     <value>Um das Schnellmenü zu nutzen, musst du die Tasten belegen.</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>Um z.B. Menüoption 3 auf Numpad 3 zu legen, gib in der Konsole ein: bind kp_3 "3"</value>
+    <value>Um z.B. Menüoption 3 auf Numpad 3 zu legen, gib in der Konsole ein: bind kp_3 "say /3"</value>
   </data>
 </root>

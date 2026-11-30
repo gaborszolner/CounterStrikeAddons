@@ -9,6 +9,6 @@
     <value>Para usar el menú rápido, necesitas asignar las teclas.</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>Por ejemplo, para asignar la opción 3 al Numpad 3, escribe en la consola: bind kp_3 "3"</value>
+    <value>Por ejemplo, para asignar la opción 3 al Numpad 3, escribe en la consola: bind kp_3 "say /3"</value>
   </data>
 </root>

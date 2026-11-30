@@ -34,6 +34,37 @@ namespace MenuHotKey
             AddCommandListener("7", OnKeyPress);
             AddCommandListener("8", OnKeyPress);
             AddCommandListener("9", OnKeyPress);
+            AddCommandListener("say", OnSay);
+            AddCommandListener("say_team", OnSay);
+        }
+
+        // Binds like `say /3` arrive unquoted, chat window messages arrive quoted ("!3").
+        // Both are handled here so the selection is not echoed to chat.
+        public static bool TryGetMenuKey(string argString, out int key)
+        {
+            key = 0;
+            var text = argString.Trim();
+            if (text.Length == 4 && text[0] == '"' && text[3] == '"')
+                text = text.Substring(1, 2);
+
+            if (text.Length != 2 || (text[0] != '/' && text[0] != '!') || text[1] < '1' || text[1] > '9')
+                return false;
+
+            key = text[1] - '0';
+            return true;
+        }
+
+        private HookResult OnSay(CCSPlayerController? player, CommandInfo command)
+        {
+            if (player is null || !player.IsValid || !TryGetMenuKey(command.ArgString, out var key))
+                return HookResult.Continue;
+
+            var menu = MenuManager.GetActiveMenu(player);
+            if (menu is null)
+                return HookResult.Continue;
+
+            menu.OnKeyPress(player, key);
+            return HookResult.Handled;
         }
 
         private HookResult OnPlayerConnectFull(EventPlayerConnect @event, GameEventInfo info)

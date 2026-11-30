@@ -9,6 +9,6 @@
     <value>要使用快捷菜单，你需要绑定按键。</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>例如，将菜单选项3绑定到小键盘3，在控制台输入: bind kp_3 "3"</value>
+    <value>例如，将菜单选项3绑定到小键盘3，在控制台输入: bind kp_3 "say /3"</value>
   </data>
 </root>

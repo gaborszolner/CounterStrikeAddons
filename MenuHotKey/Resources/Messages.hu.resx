@@ -17,6 +17,6 @@
     <value>A gyors menü használatához billentyűket kell hozzárendelni.</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>Például a 3-as menüopció hozzárendeléséhez a 3-as numerikus billentyűhöz, írd a konzolba: bind kp_3 "3"</value>
+    <value>Például a 3-as menüopció hozzárendeléséhez a 3-as numerikus billentyűhöz, írd a konzolba: bind kp_3 "say /3"</value>
   </data>
 </root>

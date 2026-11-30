@@ -9,6 +9,6 @@
     <value>Для використання швидкого меню потрібно призначити кнопки.</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>Наприклад, щоб прив'язати пункт меню 3 до Numpad 3, введіть у консолі: bind kp_3 "3"</value>
+    <value>Наприклад, щоб прив'язати пункт меню 3 до Numpad 3, введіть у консолі: bind kp_3 "say /3"</value>
   </data>
 </root>

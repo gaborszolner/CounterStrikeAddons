@@ -176,10 +176,14 @@ Extract the `GameStatistic` folder to `...\csgo\addons\counterstrikesharp\plugin
 
 Allows players to select in-game menu items using bound keyboard keys instead of typing `!1`, `!2`, etc. in chat. Works with every CounterStrikeSharp menu, including AdminMenu and QuickDefuse.
 
-**Setup:** Bind number keys in the CS2 console. For example, to bind Numpad 3 to menu option 3:
+**Setup:** Bind keys in the CS2 console. For example, to bind Numpad 3 to menu option 3:
 ```
-bind kp_3 "3"
+bind kp_3 "say /3"
 ```
+
+MenuHotKey handles `say /1`…`say /9` (or `say !1`…`say !9`) sent from a bind as menu options 1–9. While a menu is open, `!1`…`!9` and `/1`…`/9` typed in the chat window are also handled by MenuHotKey and are not shown in chat, alive or dead. Without an open menu these messages are left unchanged.
+
+To use menus while dead or spectating, bind numpad keys (or other free keys). The number row keys `1`–`9` are used by the spectator view while dead, so binds on them do not reach the menu. The older `bind kp_3 "3"` form only works while alive.
 
 For the full key name reference, see the [Steam key mapping guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2498088800).
 

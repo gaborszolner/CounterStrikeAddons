@@ -9,6 +9,6 @@
     <value>Hızlı menüyü kullanmak için tuşları bağlamanız gerekiyor.</value>
   </data>
   <data name="BindInstruction2" xml:space="preserve">
-    <value>Örneğin menü seçeneği 3'ü Numpad 3'e bağlamak için konsola yazın: bind kp_3 "3"</value>
+    <value>Örneğin menü seçeneği 3'ü Numpad 3'e bağlamak için konsola yazın: bind kp_3 "say /3"</value>
   </data>
 </root>
