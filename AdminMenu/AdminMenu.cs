@@ -28,6 +28,13 @@ namespace AdminMenu
         private string _playerStatFileFullPath => Path.Combine(_statDirectory, StatisticHelper.PlayerStatFileName);
         private static string _mapListFilePath = string.Empty;
         private static bool _isWarmup = false;
+        private const float WelcomeMessageDelaySeconds = 3.0f;
+
+        // The warmup events are not fired before the first player joins after a server start,
+        // so the game rules are the source of truth whenever they are available.
+        private static bool IsWarmup =>
+            Utilities.FindAllEntitiesByDesignerName<CCSGameRulesProxy>("cs_gamerules").FirstOrDefault()?.GameRules?.WarmupPeriod
+            ?? _isWarmup;
         private static Dictionary<string, WeaponRestrictEntry>? _weaponRestrictEntry;
         private static Dictionary<string, AdminEntry>? _adminEntry;
         private static Dictionary<string, BannedEntry>? _bannedEntry;
@@ -91,7 +98,7 @@ namespace AdminMenu
         {
             var targetPlayer = @event.Userid;
 
-            if (_config.MuteAfterDeathInSecounds > 0 && !_isWarmup && targetPlayer is not null && targetPlayer.IsValid && !targetPlayer.IsBot)
+            if (_config.MuteAfterDeathInSecounds > 0 && !IsWarmup && targetPlayer is not null && targetPlayer.IsValid && !targetPlayer.IsBot)
             {
                 var steamId = targetPlayer.SteamID;
                 var token = _deathMuteTracker.Begin(steamId, (targetPlayer.VoiceFlags & VoiceFlags.Muted) != 0);
@@ -196,26 +203,33 @@ namespace AdminMenu
             }
             else
             {
-                if (!_isWarmup)
-                {
-                    string welcomeMessage = $"{PluginPrefix} {string.Format(_config.WelcomeMessage, player.PlayerName)}";
-                    var adminLevel = GetAdminLevel(player);
-                    if (adminLevel > 1)
-                    {
-                        welcomeMessage += $" {Msg.Get("JoinSuffixAdmin")}";
-                    }
-                    else
-                    {
-                        welcomeMessage += $" {Msg.Get("JoinSuffixNotAdmin")}";
-                    }
-
-                    Logger?.LogInformation($"{PluginPrefix} Player connect: {player.PlayerName} - SteamID2: {player.AuthorizedSteamID?.SteamId2} - AdminLevel: {adminLevel}");
-                    Server.PrintToChatAll(welcomeMessage);
-                    player.PrintToChat($"{PluginPrefix} {Msg.Get("TypeHelpHint")}");
-                }
+                AddTimer(WelcomeMessageDelaySeconds, () => SendWelcomeMessage(player));
             }
 
             return HookResult.Continue;
+        }
+
+        private void SendWelcomeMessage(CCSPlayerController player)
+        {
+            if (!player.IsValid || IsWarmup)
+            {
+                return;
+            }
+
+            string welcomeMessage = $"{PluginPrefix} {string.Format(_config.WelcomeMessage, player.PlayerName)}";
+            var adminLevel = GetAdminLevel(player);
+            if (adminLevel > 1)
+            {
+                welcomeMessage += $" {Msg.Get("JoinSuffixAdmin")}";
+            }
+            else
+            {
+                welcomeMessage += $" {Msg.Get("JoinSuffixNotAdmin")}";
+            }
+
+            Logger?.LogInformation($"{PluginPrefix} Player connect: {player.PlayerName} - SteamID2: {player.AuthorizedSteamID?.SteamId2} - AdminLevel: {adminLevel}");
+            Server.PrintToChatAll(welcomeMessage);
+            player.PrintToChat($"{PluginPrefix} {Msg.Get("TypeHelpHint")}");
         }
 
         private void CheckPlayerSteamId(CCSPlayerController player, int attempts)

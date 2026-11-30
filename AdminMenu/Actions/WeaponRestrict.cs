@@ -143,7 +143,7 @@ namespace AdminMenu
         {
             var pawn = player?.PlayerPawn.Value;
 
-            if (player is null || !player.IsValid || pawn is null || _weaponRestrictEntry is null || _weaponRestrictEntry.Count == 0 || _isWarmup)
+            if (player is null || !player.IsValid || pawn is null || _weaponRestrictEntry is null || _weaponRestrictEntry.Count == 0 || IsWarmup)
             {
                 return;
             }
