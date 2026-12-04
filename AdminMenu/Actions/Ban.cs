@@ -16,7 +16,7 @@ namespace AdminMenu
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
                 ChooseBanTimePlayer(adminPlayer, targetPlayer);
-            }, filter, Msg.Get("MenuBan"));
+            }, filter, Msg.Get("MenuBan"), AdminLevels.Ban);
         }
 
         private void ChooseBanTimePlayer(CCSPlayerController adminPlayer, CCSPlayerController player)

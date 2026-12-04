@@ -43,6 +43,17 @@ namespace _unitTests.AdminMenu
         }
 
         [TestMethod]
+        public void PlayerCommandUsesConfiguredAdminLevel()
+        {
+            var levels = new global::AdminMenu.AdminLevelsConfig { Kick = 4, Respawn = 1 };
+
+            Assert.IsTrue(global::AdminMenu.AdminMenu.TryParsePlayerCommand("!kick Alice", levels, out _, out _, out var kickLevel));
+            Assert.IsTrue(global::AdminMenu.AdminMenu.TryParsePlayerCommand("!respawn Alice", levels, out _, out _, out var respawnLevel));
+            Assert.AreEqual(4, kickLevel);
+            Assert.AreEqual(1, respawnLevel);
+        }
+
+        [TestMethod]
         [DataRow("")]
         [DataRow("!kickall Alice")]
         [DataRow("kick Alice")]

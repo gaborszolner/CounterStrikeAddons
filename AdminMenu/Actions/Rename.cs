@@ -35,7 +35,7 @@ namespace AdminMenu
 
                 adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("RenamePrompt", targetPlayer.PlayerName)}");
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
-            }, filter, Msg.Get("MenuRename"));
+            }, filter, Msg.Get("MenuRename"), AdminLevels.Rename);
         }
 
         private void RenamePlayer(CCSPlayerController adminPlayer, string newName, PendingRenameEntry pendingRename)

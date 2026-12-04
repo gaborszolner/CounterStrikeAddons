@@ -473,69 +473,78 @@ namespace AdminMenu
                 return;
             }
 
+            var levels = AdminLevels;
+            bool mapListExists = File.Exists(_mapListFilePath);
+
             var mainMenu = new CenterHtmlMenu(Msg.Get("MainMenuTitle"), this);
-            if (adminLevel > 1)
-            {
+            if (adminLevel >= levels.Ban)
                 mainMenu.AddMenuOption(Msg.Get("MenuBan"), (player, _) => BanAction(player));
+            if (adminLevel >= levels.Kick)
                 mainMenu.AddMenuOption(Msg.Get("MenuKick"), (player, _) => KickAction(player));
+            if (adminLevel >= levels.Kill)
                 mainMenu.AddMenuOption(Msg.Get("MenuKill"), (player, _) => KillAction(player));
+            if (adminLevel >= levels.Slap)
                 mainMenu.AddMenuOption(Msg.Get("MenuSlap"), (player, _) => SlapAction(player));
+            if (adminLevel >= levels.DropWeapon)
                 mainMenu.AddMenuOption(Msg.Get("MenuDropWeapon"), (player, _) => DropWeaponAction(player));
+            if (adminLevel >= levels.SetTeam)
                 mainMenu.AddMenuOption(Msg.Get("MenuSetTeam"), (player, _) => SetTeamAction(player));
+            if (adminLevel >= levels.Rename)
                 mainMenu.AddMenuOption(Msg.Get("MenuRename"), (player, _) => RenameAction(player));
+            if (adminLevel >= levels.Mute)
                 mainMenu.AddMenuOption(Msg.Get("MenuMute"), (player, _) => MuteAction(player));
+            if (adminLevel >= levels.UnMute)
                 mainMenu.AddMenuOption(Msg.Get("MenuUnMute"), (player, _) => UnMuteAction(player));
-                if (File.Exists(_mapListFilePath))
-                {
-                    mainMenu.AddMenuOption(Msg.Get("MenuChangeMap"), ChangeMapAction);
-                }
-            }
-            if (adminLevel > 2)
-            {
+            if (adminLevel >= levels.ChangeMap && mapListExists)
+                mainMenu.AddMenuOption(Msg.Get("MenuChangeMap"), ChangeMapAction);
+            if (adminLevel >= levels.WeaponRestrict)
                 mainMenu.AddMenuOption(Msg.Get("MenuWeaponRestrict"), WeaponRestrictAction);
+            if (adminLevel >= levels.Respawn)
                 mainMenu.AddMenuOption(Msg.Get("MenuRespawn"), (player, _) => RespawnAction(player));
+            if (adminLevel >= levels.SetAdmin)
                 mainMenu.AddMenuOption(Msg.Get("MenuSetAdmin"), (player, _) => SetAdminAction(player));
+            if (adminLevel >= levels.SetHP)
                 mainMenu.AddMenuOption(Msg.Get("MenuSetHP"), SetHPAction);
-                if (File.Exists(_playerStatFileFullPath))
-                {
-                    mainMenu.AddMenuOption(Msg.Get("MenuTeamShuffle"), TeamShuffleAction);
-                }
-                if (File.Exists(_mapListFilePath))
-                {
-                    mainMenu.AddMenuOption(Msg.Get("MenuMapHandler"), MapHandlerAction);
-                }
-            }
-            if (adminLevel > 0)
-            {
+            if (adminLevel >= levels.TeamShuffle && File.Exists(_playerStatFileFullPath))
+                mainMenu.AddMenuOption(Msg.Get("MenuTeamShuffle"), TeamShuffleAction);
+            if (adminLevel >= levels.MapHandler && mapListExists)
+                mainMenu.AddMenuOption(Msg.Get("MenuMapHandler"), MapHandlerAction);
+            if (adminLevel >= levels.BotHandler)
                 mainMenu.AddMenuOption(Msg.Get("MenuBotHandle"), BotHandlerAction);
-            }
 
             MenuManager.OpenCenterHtmlMenu(this, adminPlayer, mainMenu);
         }
 
-        private static readonly Dictionary<string, (int Level, Action<AdminMenu, CCSPlayerController, string> Action)> PlayerCommands =
+        private static AdminLevelsConfig AdminLevels => _config.AdminLevels ?? DefaultAdminLevels;
+        private static readonly AdminLevelsConfig DefaultAdminLevels = new();
+
+        private static readonly Dictionary<string, (Func<AdminLevelsConfig, int> Level, Action<AdminMenu, CCSPlayerController, string> Action)> PlayerCommands =
             new(StringComparer.OrdinalIgnoreCase)
             {
-                ["!ban"] = (2, (plugin, player, filter) => plugin.BanAction(player, filter)),
-                ["!kick"] = (2, (plugin, player, filter) => plugin.KickAction(player, filter)),
-                ["!kill"] = (2, (plugin, player, filter) => plugin.KillAction(player, filter)),
-                ["!slap"] = (2, (plugin, player, filter) => plugin.SlapAction(player, filter)),
-                ["!dropweapon"] = (2, (plugin, player, filter) => plugin.DropWeaponAction(player, filter)),
-                ["!setteam"] = (2, (plugin, player, filter) => plugin.SetTeamAction(player, filter)),
-                ["!rename"] = (2, (plugin, player, filter) => plugin.RenameAction(player, filter)),
-                ["!mute"] = (2, (plugin, player, filter) => plugin.MuteAction(player, filter)),
-                ["!unmute"] = (2, (plugin, player, filter) => plugin.UnMuteAction(player, filter)),
-                ["!respawn"] = (3, (plugin, player, filter) => plugin.RespawnAction(player, filter)),
-                ["!setadmin"] = (3, (plugin, player, filter) => plugin.SetAdminAction(player, filter))
+                ["!ban"] = (l => l.Ban, (plugin, player, filter) => plugin.BanAction(player, filter)),
+                ["!kick"] = (l => l.Kick, (plugin, player, filter) => plugin.KickAction(player, filter)),
+                ["!kill"] = (l => l.Kill, (plugin, player, filter) => plugin.KillAction(player, filter)),
+                ["!slap"] = (l => l.Slap, (plugin, player, filter) => plugin.SlapAction(player, filter)),
+                ["!dropweapon"] = (l => l.DropWeapon, (plugin, player, filter) => plugin.DropWeaponAction(player, filter)),
+                ["!setteam"] = (l => l.SetTeam, (plugin, player, filter) => plugin.SetTeamAction(player, filter)),
+                ["!rename"] = (l => l.Rename, (plugin, player, filter) => plugin.RenameAction(player, filter)),
+                ["!mute"] = (l => l.Mute, (plugin, player, filter) => plugin.MuteAction(player, filter)),
+                ["!unmute"] = (l => l.UnMute, (plugin, player, filter) => plugin.UnMuteAction(player, filter)),
+                ["!respawn"] = (l => l.Respawn, (plugin, player, filter) => plugin.RespawnAction(player, filter)),
+                ["!setadmin"] = (l => l.SetAdmin, (plugin, player, filter) => plugin.SetAdminAction(player, filter))
             };
 
         internal static bool TryParsePlayerCommand(string text, out string command, out string filter, out int minimumLevel)
+            => TryParsePlayerCommand(text, AdminLevels, out command, out filter, out minimumLevel);
+
+        internal static bool TryParsePlayerCommand(string text, AdminLevelsConfig levels, out string command, out string filter, out int minimumLevel)
         {
             var parts = text.Trim().Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
             command = parts.Length > 0 ? parts[0].ToLowerInvariant() : string.Empty;
             filter = parts.Length > 1 ? parts[1].Trim() : string.Empty;
-            minimumLevel = PlayerCommands.TryGetValue(command, out var entry) ? entry.Level : 0;
-            return minimumLevel > 0;
+            bool isCommand = PlayerCommands.TryGetValue(command, out var entry);
+            minimumLevel = isCommand ? entry.Level(levels) : 0;
+            return isCommand;
         }
 
         private bool TryHandlePlayerCommand(CCSPlayerController adminPlayer, string text)
@@ -559,7 +568,7 @@ namespace AdminMenu
         }
 
         private void ShowPlayerListMenu(CCSPlayerController adminPlayer, bool showOnlyAlive, bool showBots,
-            Action<CCSPlayerController> playerAction, string filter, string actionName, int minimumLevel = 2)
+            Action<CCSPlayerController> playerAction, string filter, string actionName, int minimumLevel)
         {
             int adminPlayerLevel = GetAdminLevel(adminPlayer);
 

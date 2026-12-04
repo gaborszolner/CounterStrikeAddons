@@ -30,7 +30,7 @@ namespace AdminMenu
                 });
                 setAdminMenu.PostSelectAction = PostSelectAction.Close;
                 MenuManager.OpenCenterHtmlMenu(this, adminPlayer, setAdminMenu);
-            }, filter, Msg.Get("MenuSetAdmin"), 3);
+            }, filter, Msg.Get("MenuSetAdmin"), AdminLevels.SetAdmin);
         }
 
         private static void SetAdminLevel(CCSPlayerController adminPlayer, CCSPlayerController targetPlayer, int adminLevel)

@@ -13,7 +13,7 @@ namespace AdminMenu
                 Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerRespawned", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 targetPlayer.Respawn();
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
-            }, filter, Msg.Get("MenuRespawn"), 3);
+            }, filter, Msg.Get("MenuRespawn"), AdminLevels.Respawn);
         }
     }
 }

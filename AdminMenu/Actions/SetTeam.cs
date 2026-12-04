@@ -12,7 +12,7 @@ namespace AdminMenu
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
                 ShowTeamMenu(adminPlayer, targetPlayer);
-            }, filter, Msg.Get("MenuSetTeam"));
+            }, filter, Msg.Get("MenuSetTeam"), AdminLevels.SetTeam);
         }
 
         private void ShowTeamMenu(CCSPlayerController adminPlayer, CCSPlayerController targetPlayer)

@@ -15,7 +15,7 @@ namespace AdminMenu
                 targetPlayer.VoiceFlags = targetPlayer.VoiceFlags &= ~VoiceFlags.Muted;
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
                 Logger?.LogInformation($"{PluginPrefix} {targetPlayer.PlayerName} has been unmuted by {adminPlayer.PlayerName}.");
-            }, filter, Msg.Get("MenuUnMute"));
+            }, filter, Msg.Get("MenuUnMute"), AdminLevels.UnMute);
         }
     }
 }

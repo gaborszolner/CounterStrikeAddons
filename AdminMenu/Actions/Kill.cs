@@ -13,7 +13,7 @@ namespace AdminMenu
                 Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerKilled", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 targetPlayer.CommitSuicide(true, true);
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
-            }, filter, Msg.Get("MenuKill"));
+            }, filter, Msg.Get("MenuKill"), AdminLevels.Kill);
         }
     }
 }

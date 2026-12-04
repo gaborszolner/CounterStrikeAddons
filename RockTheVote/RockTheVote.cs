@@ -656,7 +656,7 @@ namespace RockTheVote
                 return HookResult.Continue;
 
             float restartDelay = GetConVarValue("mp_match_restart_delay", 10);
-            ScheduleMapChange(_nextMap, Math.Clamp(restartDelay - 1.0f, 1.0f, 30.0f));
+            ScheduleMapChange(_nextMap, Math.Clamp(restartDelay - 4.0f, 1.0f, 30.0f));
             return HookResult.Continue;
         }
 

@@ -25,7 +25,7 @@ namespace AdminMenu
 
                 var newPosition = currentPos + new Vector(0, 0, offsetZ);
                 pawn.Teleport(newPosition, pawn.AbsRotation, null);
-            }, filter, Msg.Get("MenuSlap"));
+            }, filter, Msg.Get("MenuSlap"), AdminLevels.Slap);
         }
     }
 }

@@ -10,5 +10,28 @@ namespace AdminMenu
         public bool AllowSameName { get; set; } = false;
         public int MuteAfterDeathInSecounds { get; set; } = 0;
         public string Language { get; set; } = "en";
+        public AdminLevelsConfig AdminLevels { get; set; } = new();
+    }
+
+    // Minimum admin level required to see a menu option and use the related chat command.
+    public class AdminLevelsConfig
+    {
+        public int Ban { get; set; } = 2;
+        public int Kick { get; set; } = 2;
+        public int Kill { get; set; } = 2;
+        public int Slap { get; set; } = 2;
+        public int DropWeapon { get; set; } = 2;
+        public int SetTeam { get; set; } = 2;
+        public int Rename { get; set; } = 2;
+        public int Mute { get; set; } = 2;
+        public int UnMute { get; set; } = 2;
+        public int ChangeMap { get; set; } = 2;
+        public int WeaponRestrict { get; set; } = 3;
+        public int Respawn { get; set; } = 3;
+        public int SetAdmin { get; set; } = 3;
+        public int SetHP { get; set; } = 3;
+        public int TeamShuffle { get; set; } = 3;
+        public int MapHandler { get; set; } = 3;
+        public int BotHandler { get; set; } = 1;
     }
 }

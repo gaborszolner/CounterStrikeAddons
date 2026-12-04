@@ -16,7 +16,7 @@ namespace AdminMenu
                 targetPlayer.Disconnect(NetworkDisconnectionReason.NETWORK_DISCONNECT_KICKED);
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
                 Logger?.LogInformation($"{PluginPrefix} {targetPlayer.PlayerName} has been kicked by {adminPlayer.PlayerName}.");
-            }, filter, Msg.Get("MenuKick"));
+            }, filter, Msg.Get("MenuKick"), AdminLevels.Kick);
         }
     }
 }
