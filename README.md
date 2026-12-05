@@ -291,7 +291,7 @@ Built-in maps use `changelevel`, maps with a workshop ID use `host_workshop_map 
 | `MapSortOrder` | `None` | `None` keeps the file unchanged; `Name` sorts alphabetically; `Usage` puts least recently played maps first using GameStatistic's `mapStatistic.json` |
 | `Language` | `en` | Message language |
 
-Sorting updates `maplist.txt` when the plugin loads, after `!reload`, and at each round start. Comment lines are kept at the top. `Usage` requires the GameStatistic map statistics file; missing or invalid files and invalid sort modes are logged.
+Sorting updates `maplist.txt` when the plugin loads, after `!reload`, and at each round start. Comment lines are kept at the top. `Usage` requires the GameStatistic map statistics file; missing or invalid files and invalid sort modes are logged. Once GameStatistic's `MinimumPlayerCountToStatistic` is reached outside warmup, the current map is marked as played at round start, so `Usage` moves it to the end of the list.
 
 It is **strongly recommended** to use the [MenuHotKey](#menuhotkey) plugin alongside this one so maps can be selected instantly from the pop-up menu.
 

@@ -48,6 +48,25 @@ namespace _unitTests.RockTheVote
         }
 
         [TestMethod]
+        public void Usage_MapMarkedAsPlayedMovesToEnd()
+        {
+            WithFiles((mapFile, statsFile) =>
+            {
+                File.WriteAllLines(mapFile, ["current", "old", "unplayed"]);
+                var stats = new Dictionary<string, SharedLibrary.Entries.MapStatEntry>
+                {
+                    ["old"] = new("old") { LastPlayed = new DateTime(2025, 1, 1) }
+                };
+                SharedLibrary.StatisticHelper.MarkMapPlayed(stats, "current", new DateTime(2026, 1, 1));
+                File.WriteAllText(statsFile, JsonSerializer.Serialize(stats));
+
+                MapListSorter.Sort(mapFile, statsFile, "Usage");
+
+                CollectionAssert.AreEqual(new[] { "unplayed", "old", "current" }, File.ReadAllLines(mapFile));
+            });
+        }
+
+        [TestMethod]
         public void Usage_MissingStatisticsDoesNotChangeMapList()
         {
             WithFiles((mapFile, statsFile) =>

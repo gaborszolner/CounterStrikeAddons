@@ -655,6 +655,7 @@ namespace RockTheVote
             if (_nextMap is null || _mapChangeScheduled)
                 return HookResult.Continue;
 
+            Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("NextMapIs", _nextMap)}");
             float restartDelay = GetConVarValue("mp_match_restart_delay", 10);
             ScheduleMapChange(_nextMap, Math.Clamp(restartDelay - 4.0f, 1.0f, 30.0f));
             return HookResult.Continue;
@@ -691,7 +692,8 @@ namespace RockTheVote
 
         private HookResult OnRoundStart(EventRoundStart @event, GameEventInfo info)
         {
-            SortMapList();
+            // Wait for GameStatistic to update the current map's lastPlayed value in this round start
+            Server.NextFrame(SortMapList);
             if (_isWarmup || !_config.EnableEndOfMapVote || _endOfMapVoteStarted || _voteInProgress || _nextMap is not null)
                 return HookResult.Continue;
 

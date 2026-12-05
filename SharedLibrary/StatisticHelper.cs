@@ -92,6 +92,18 @@ namespace SharedLibrary
             }
         }
 
+        public static MapStatEntry MarkMapPlayed(Dictionary<string, MapStatEntry> mapStats, string mapName, DateTime playedAt)
+        {
+            if (!mapStats.TryGetValue(mapName, out var entry))
+            {
+                entry = new MapStatEntry(mapName);
+                mapStats[mapName] = entry;
+            }
+
+            entry.LastPlayed = playedAt;
+            return entry;
+        }
+
         public static string GetPlayerStatFileName(DateTime dateTime)
         {
             return $"playerStatistic{dateTime:yyyyMM}.json";

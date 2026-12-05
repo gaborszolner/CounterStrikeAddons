@@ -102,6 +102,14 @@ namespace GameStatistic
         private HookResult OnRoundStart(EventRoundStart @event, GameEventInfo info)
         {
             _isRoundEnded = false;
+
+            if (!_isWarmup && PlayerHelper.GetAllNonSpecPlayers().Count() >= _config.MinimumPlayerCountToStatistic)
+            {
+                var storedStats = Utils.ReadStoredStat<Dictionary<string, MapStatEntry>>(_mapStatFilePath) ?? [];
+                StatisticHelper.MarkMapPlayed(storedStats, Server.MapName.Trim(), Utils.GetServerTime());
+                Utils.WriteToFile<Dictionary<string, MapStatEntry>>(storedStats, _mapStatFilePath);
+            }
+
             return HookResult.Continue;
         }
 
@@ -279,24 +287,15 @@ namespace GameStatistic
             var storedStats =
                 Utils.ReadStoredStat<Dictionary<string, MapStatEntry>>(_mapStatFilePath)
                 ?? [];
-            string mapName = Server.MapName.Trim() ?? string.Empty;
-
-            if (storedStats.ContainsKey(mapName))
-            {
-                storedStats[mapName].LastPlayed = Utils.GetServerTime();
-            }
-            else
-            {
-                storedStats[mapName] = new MapStatEntry(mapName);
-            }
+            var mapStat = StatisticHelper.MarkMapPlayed(storedStats, Server.MapName.Trim(), Utils.GetServerTime());
 
             if (winnerTeam == 2)
             {
-                ++storedStats[mapName].TWin;
+                ++mapStat.TWin;
             }
             else if (winnerTeam == 3)
             {
-                ++storedStats[mapName].CTWin;
+                ++mapStat.CTWin;
             }
 
             Utils.WriteToFile<Dictionary<string, MapStatEntry>>(storedStats, _mapStatFilePath);
