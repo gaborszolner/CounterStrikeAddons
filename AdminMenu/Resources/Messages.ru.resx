@@ -53,6 +53,10 @@
   <data name="Ban1Week" xml:space="preserve"><value>1 неделя</value></data>
   <data name="BanPermanent" xml:space="preserve"><value>Навсегда</value></data>
   <data name="PlayerBanned" xml:space="preserve"><value>{0} забанен администратором {1} до {2}.</value></data>
+  <data name="MenuUnban" xml:space="preserve"><value>Разбан</value></data>
+  <data name="NoRecentBans" xml:space="preserve"><value>За последние {0} мес. никто не был забанен.</value></data>
+  <data name="PlayerUnbanned" xml:space="preserve"><value>{0} разбанен администратором {1}.</value></data>
+  <data name="BanNotFound" xml:space="preserve"><value>{0} больше нет в списке банов.</value></data>
   <data name="PlayerKicked" xml:space="preserve"><value>{0} кикнут администратором {1}.</value></data>
   <data name="PlayerKilled" xml:space="preserve"><value>{0} убит администратором {1}.</value></data>
   <data name="PlayerMuted" xml:space="preserve"><value>{0} заглушен администратором {1}.</value></data>
@@ -62,6 +66,17 @@
   <data name="PlayerDroppedWeapon" xml:space="preserve"><value>{0} выбросил оружие: {1}</value></data>
   <data name="SetHPMenuTitle" xml:space="preserve"><value>Установить HP для всех</value></data>
   <data name="HPSetForAll" xml:space="preserve"><value>Администратор {0} установил HP {1} для всех.</value></data>
+  <data name="MenuServerCommands" xml:space="preserve"><value>Команды сервера</value></data>
+  <data name="MenuSetMoney" xml:space="preserve"><value>Установить деньги</value></data>
+  <data name="MenuSetRoundTime" xml:space="preserve"><value>Установить время раунда</value></data>
+  <data name="SetMoneyPrompt" xml:space="preserve"><value>Введите в чат сумму денег для всех (0-{0}) в течение {1} сек. Введите !cancel для отмены.</value></data>
+  <data name="SetRoundTimePrompt" xml:space="preserve"><value>Введите в чат время раунда в минутах (макс. {0}) в течение {1} сек. Введите !cancel для отмены.</value></data>
+  <data name="SetMoneyInvalid" xml:space="preserve"><value>Неверная сумма. Введите целое число от 0 до {0} или !cancel.</value></data>
+  <data name="SetRoundTimeInvalid" xml:space="preserve"><value>Неверное время раунда. Введите больше 0 и не более {0} минут или !cancel.</value></data>
+  <data name="MoneySetForAll" xml:space="preserve"><value>Администратор {0} установил всем ${1}.</value></data>
+  <data name="RoundTimeSet" xml:space="preserve"><value>Администратор {0} установил время раунда {1} мин. Действует со следующего раунда.</value></data>
+  <data name="ServerCommandInputExpired" xml:space="preserve"><value>Время ввода команды сервера истекло.</value></data>
+  <data name="ServerCommandInputCancelled" xml:space="preserve"><value>Ввод команды сервера отменён.</value></data>
   <data name="ChooseTeam" xml:space="preserve"><value>Выберите команду</value></data>
   <data name="TeamTerrorist" xml:space="preserve"><value>Террорист</value></data>
   <data name="TeamTerroristRespawn" xml:space="preserve"><value>Террорист + Возрождение</value></data>

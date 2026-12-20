@@ -70,9 +70,10 @@ namespace AdminMenu
             _mapListFilePath = Path.Combine(ModuleDirectory, "..", "RockTheVote", "maplist.txt");
             _config = ConfigLoader.Load<AdminMenuConfig>(ModuleDirectory, "AdminMenuConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
+            Msg.Preload();
 
             _adminEntry = Utils.LoadDataFromFile<AdminEntry>(_adminsFilePath);
-            _bannedEntry = Utils.LoadDataFromFile<BannedEntry>(_bannedFilePath);
+            _bannedEntry = LoadBannedEntries();
             _weaponRestrictEntry = Utils.LoadDataFromFile<WeaponRestrictEntry>(_weaponRestrictFilePath);
         }
 
@@ -170,6 +171,7 @@ namespace AdminMenu
                 _config = ConfigLoader.Load<AdminMenuConfig>(ModuleDirectory, "AdminMenuConfig.json");
             }
             SharedLibrary.Localizer.Initialize(_config.Language);
+            Msg.Preload();
             return HookResult.Continue;
         }
 
@@ -268,6 +270,11 @@ namespace AdminMenu
             }
 
             if (player is not null && @event?.Text is not null && TryHandleAddMapInput(player, @event.Text))
+            {
+                return HookResult.Handled;
+            }
+
+            if (player is not null && player.IsValid && @event?.Text is not null && TryHandleServerCommandInput(player, @event.Text))
             {
                 return HookResult.Handled;
             }
@@ -419,7 +426,7 @@ namespace AdminMenu
                 {
                     _weaponRestrictEntry = Utils.LoadDataFromFile<WeaponRestrictEntry>(_weaponRestrictFilePath);
                     _adminEntry = Utils.LoadDataFromFile<AdminEntry>(_adminsFilePath);
-                    _bannedEntry = Utils.LoadDataFromFile<BannedEntry>(_bannedFilePath);
+                    _bannedEntry = LoadBannedEntries();
                     _config = ConfigLoader.Load<AdminMenuConfig>(ModuleDirectory, "AdminMenuConfig.json");
                 }
                 player.PrintToChat($"{PluginPrefix} {Msg.Get("ConfigsReloaded")}");
@@ -479,6 +486,8 @@ namespace AdminMenu
             var mainMenu = new CenterHtmlMenu(Msg.Get("MainMenuTitle"), this);
             if (adminLevel >= levels.Ban)
                 mainMenu.AddMenuOption(Msg.Get("MenuBan"), (player, _) => BanAction(player));
+            if (adminLevel >= levels.UnBan)
+                mainMenu.AddMenuOption(Msg.Get("MenuUnban"), (player, _) => UnbanAction(player));
             if (adminLevel >= levels.Kick)
                 mainMenu.AddMenuOption(Msg.Get("MenuKick"), (player, _) => KickAction(player));
             if (adminLevel >= levels.Kill)
@@ -503,8 +512,8 @@ namespace AdminMenu
                 mainMenu.AddMenuOption(Msg.Get("MenuRespawn"), (player, _) => RespawnAction(player));
             if (adminLevel >= levels.SetAdmin)
                 mainMenu.AddMenuOption(Msg.Get("MenuSetAdmin"), (player, _) => SetAdminAction(player));
-            if (adminLevel >= levels.SetHP)
-                mainMenu.AddMenuOption(Msg.Get("MenuSetHP"), SetHPAction);
+            if (CanUseServerCommands(adminLevel))
+                mainMenu.AddMenuOption(Msg.Get("MenuServerCommands"), ServerCommandsAction);
             if (adminLevel >= levels.TeamShuffle && File.Exists(_playerStatFileFullPath))
                 mainMenu.AddMenuOption(Msg.Get("MenuTeamShuffle"), TeamShuffleAction);
             if (adminLevel >= levels.MapHandler && mapListExists)
@@ -522,6 +531,7 @@ namespace AdminMenu
             new(StringComparer.OrdinalIgnoreCase)
             {
                 ["!ban"] = (l => l.Ban, (plugin, player, filter) => plugin.BanAction(player, filter)),
+                ["!unban"] = (l => l.UnBan, (plugin, player, filter) => plugin.UnbanAction(player, filter)),
                 ["!kick"] = (l => l.Kick, (plugin, player, filter) => plugin.KickAction(player, filter)),
                 ["!kill"] = (l => l.Kill, (plugin, player, filter) => plugin.KillAction(player, filter)),
                 ["!slap"] = (l => l.Slap, (plugin, player, filter) => plugin.SlapAction(player, filter)),

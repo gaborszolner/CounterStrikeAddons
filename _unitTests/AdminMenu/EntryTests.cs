@@ -130,6 +130,52 @@ namespace _unitTests.AdminMenu
             Assert.AreEqual(DateTime.MaxValue, entry.Expiration);
         }
 
+        [TestMethod]
+        public void BanList_FillMissingBannedAt_KeepsExistingTimes()
+        {
+            var now = new DateTime(2026, 12, 20);
+            var existing = new DateTime(2026, 10, 1);
+            var bans = new Dictionary<string, BannedEntry>
+            {
+                ["old"] = new(),
+                ["new"] = new() { BannedAt = existing }
+            };
+
+            Assert.IsTrue(BanList.FillMissingBannedAt(bans, now));
+            Assert.AreEqual(now, bans["old"].BannedAt);
+            Assert.AreEqual(existing, bans["new"].BannedAt);
+            Assert.IsFalse(BanList.FillMissingBannedAt(bans, now));
+        }
+
+        [TestMethod]
+        public void BanList_GetRecentBans_ReturnsLastThreeMonthsNewestFirst()
+        {
+            var now = new DateTime(2026, 12, 20);
+            var bans = new Dictionary<string, BannedEntry>
+            {
+                ["boundary"] = new() { BannedAt = now.AddMonths(-3) },
+                ["tooOld"] = new() { BannedAt = now.AddMonths(-3).AddSeconds(-1) },
+                ["newest"] = new() { BannedAt = now.AddDays(-1) },
+                ["missing"] = new()
+            };
+
+            CollectionAssert.AreEqual(new[] { "newest", "boundary" }, BanList.GetRecentBans(bans, now).Select(b => b.Key).ToArray());
+        }
+
+        [TestMethod]
+        public void BanList_FilterBans_MatchesNameOrSteamIdIgnoringCase()
+        {
+            var bans = new List<KeyValuePair<string, BannedEntry>>
+            {
+                new("STEAM_0:0:111", new() { Name = "Alice" }),
+                new("STEAM_0:1:222", new() { Name = "Bob" })
+            };
+
+            CollectionAssert.AreEqual(new[] { "STEAM_0:0:111" }, BanList.FilterBans(bans, "aLi").Select(b => b.Key).ToArray());
+            CollectionAssert.AreEqual(new[] { "STEAM_0:1:222" }, BanList.FilterBans(bans, "1:222").Select(b => b.Key).ToArray());
+            Assert.AreEqual(2, BanList.FilterBans(bans, "").Count);
+        }
+
         // ── WeaponRestrictEntry ───────────────────────────────────────────────
 
         [TestMethod]

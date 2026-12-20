@@ -69,6 +69,7 @@ An in-game admin menu accessible via the `!admin` chat command.
 
 **Features — admins can:**
 - Ban a player (timed or permanent)
+- Unban a player banned in the last 3 months (removes them from `banned.json` and reloads it)
 - Kick a player
 - Kill a player
 - Slap a player
@@ -83,6 +84,7 @@ An in-game admin menu accessible via the `!admin` chat command.
 - Team shuffle (configurable; requires the GameStatistic stat file to balance teams by skill)
 - Add / kick bots
 - Set admin level for a player
+- **Server commands** submenu: set everyone's HP, set everyone's money (amount typed in chat, 0–65535; `mp_maxmoney` is raised if needed), set the round time in minutes (typed in chat, max 60; applies from the next round). Type `!cancel` to abort chat input; it expires after 60 seconds. Levels: `SetHP`, `SetMoney`, `SetRoundTime` (default 3)
 - Weapon (un)restrict — for the current map or all maps
 - Welcome message or ban message shown on connect (configurable)
 - Start a player vote/poll with a custom question and up to 4 options (`!vote` command)
@@ -90,13 +92,14 @@ An in-game admin menu accessible via the `!admin` chat command.
 
 **Admin levels:** There are 3 levels. Admins cannot perform actions on players with a higher admin level than their own.
 
-**Commands:** `!admin`, `!vote`, `!ban`, `!kick`, `!kill`, `!slap`, `!dropweapon`, `!setteam`, `!rename`, `!mute`, `!unmute`, `!respawn`, `!setadmin`
+**Commands:** `!admin`, `!vote`, `!ban`, `!unban`, `!kick`, `!kill`, `!slap`, `!dropweapon`, `!setteam`, `!rename`, `!mute`, `!unmute`, `!respawn`, `!setadmin`
 
 Player commands accept an optional name or name fragment, for example `!kick Alice Smith`.
 Matching ignores case and respects each action's normal player and admin-level restrictions.
 One match opens a confirmation; multiple matches open a player list followed by a confirmation.
 Without a name, the command opens the usual player list. Actions with additional steps, such as
 ban duration or team selection, continue to show their normal menus after confirmation.
+`!unban` lists players banned in the last 3 months; the optional filter matches their stored name or SteamID, and the matches are shown in the unban menu.
 
 ### Voting
 
@@ -131,7 +134,7 @@ The **Map handler** menu item in `!admin` (admin level 3) manages the RockTheVot
 1. Extract the `AdminMenu` folder to `...\csgo\addons\counterstrikesharp\plugins\AdminMenu\`.
 2. The plugin uses the following config files (created automatically on first run if missing):
    - `...\csgo\addons\counterstrikesharp\configs\admins.json` — admin list
-   - `...\csgo\addons\counterstrikesharp\configs\banned.json` — banned players list
+   - `...\csgo\addons\counterstrikesharp\configs\banned.json` — banned players list (each entry stores its ban time in `bannedat`; entries without it get the current time when the file is loaded)
    - `...\csgo\addons\counterstrikesharp\configs\weaponRestrict.json` — weapon restrictions
 3. For the **change map** feature, place the `maplist.txt` from [RockTheVote](#rockthevote) in `...\csgo\addons\counterstrikesharp\plugins\RockTheVote\maplist.txt`.
 4. See the `Example/` folder in the plugin directory for sample config files.

@@ -37,6 +37,7 @@ namespace QuickDefuse
         {
             var config = ConfigLoader.Load<QuickDefuseConfig>(ModuleDirectory, "QuickDefuseConfig.json");
             SharedLibrary.Localizer.Initialize(config.Language);
+            Msg.Preload();
 
             RegisterEventHandler<EventBombBegindefuse>(OnBombBeginDefuse);
             RegisterEventHandler<EventBombAbortdefuse>(OnBombAbortDefuse);

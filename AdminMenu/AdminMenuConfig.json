@@ -9,6 +9,7 @@
   "Language": "en",
   "AdminLevels": {
     "Ban": 2,
+    "UnBan": 2,
     "Kick": 2,
     "Kill": 2,
     "Slap": 2,
@@ -22,6 +23,8 @@
     "Respawn": 3,
     "SetAdmin": 3,
     "SetHP": 3,
+    "SetMoney": 3,
+    "SetRoundTime": 3,
     "TeamShuffle": 3,
     "MapHandler": 3,
     "BotHandler": 1

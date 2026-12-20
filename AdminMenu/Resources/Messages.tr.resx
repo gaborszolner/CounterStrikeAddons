@@ -53,6 +53,10 @@
   <data name="Ban1Week" xml:space="preserve"><value>1 hafta</value></data>
   <data name="BanPermanent" xml:space="preserve"><value>Kalıcı</value></data>
   <data name="PlayerBanned" xml:space="preserve"><value>{0}, {1} tarafından {2} tarihine kadar yasaklandı.</value></data>
+  <data name="MenuUnban" xml:space="preserve"><value>Yasağı kaldır</value></data>
+  <data name="NoRecentBans" xml:space="preserve"><value>Son {0} ayda yasaklanan oyuncu yok.</value></data>
+  <data name="PlayerUnbanned" xml:space="preserve"><value>{0} oyuncusunun yasağı {1} tarafından kaldırıldı.</value></data>
+  <data name="BanNotFound" xml:space="preserve"><value>{0} artık yasak listesinde değil.</value></data>
   <data name="PlayerKicked" xml:space="preserve"><value>{0}, {1} tarafından atıldı.</value></data>
   <data name="PlayerKilled" xml:space="preserve"><value>{0}, {1} tarafından öldürüldü.</value></data>
   <data name="PlayerMuted" xml:space="preserve"><value>{0}, {1} tarafından susturuldu.</value></data>
@@ -62,6 +66,17 @@
   <data name="PlayerDroppedWeapon" xml:space="preserve"><value>{0} silahını düşürdü: {1}</value></data>
   <data name="SetHPMenuTitle" xml:space="preserve"><value>Herkes için HP seviyesi ayarla</value></data>
   <data name="HPSetForAll" xml:space="preserve"><value>Admin {0} herkes için HP'yi {1} olarak ayarladı.</value></data>
+  <data name="MenuServerCommands" xml:space="preserve"><value>Sunucu komutları</value></data>
+  <data name="MenuSetMoney" xml:space="preserve"><value>Para ayarla</value></data>
+  <data name="MenuSetRoundTime" xml:space="preserve"><value>Raunt süresini ayarla</value></data>
+  <data name="SetMoneyPrompt" xml:space="preserve"><value>{1} saniye içinde herkes için parayı sohbete yaz (0-{0}). İptal için !cancel yaz.</value></data>
+  <data name="SetRoundTimePrompt" xml:space="preserve"><value>{1} saniye içinde raunt süresini dakika olarak sohbete yaz (en fazla {0}). İptal için !cancel yaz.</value></data>
+  <data name="SetMoneyInvalid" xml:space="preserve"><value>Geçersiz miktar. 0 ile {0} arasında bir tam sayı yaz veya !cancel.</value></data>
+  <data name="SetRoundTimeInvalid" xml:space="preserve"><value>Geçersiz raunt süresi. 0'dan büyük ve en fazla {0} dakika yaz veya !cancel.</value></data>
+  <data name="MoneySetForAll" xml:space="preserve"><value>Admin {0} herkesin parasını ${1} olarak ayarladı.</value></data>
+  <data name="RoundTimeSet" xml:space="preserve"><value>Admin {0} raunt süresini {1} dakika olarak ayarladı. Bir sonraki rauntta geçerli olur.</value></data>
+  <data name="ServerCommandInputExpired" xml:space="preserve"><value>Sunucu komutu girişinin süresi doldu.</value></data>
+  <data name="ServerCommandInputCancelled" xml:space="preserve"><value>Sunucu komutu girişi iptal edildi.</value></data>
   <data name="ChooseTeam" xml:space="preserve"><value>Takım seç</value></data>
   <data name="TeamTerrorist" xml:space="preserve"><value>Terörist</value></data>
   <data name="TeamTerroristRespawn" xml:space="preserve"><value>Terörist + Yeniden Doğ</value></data>

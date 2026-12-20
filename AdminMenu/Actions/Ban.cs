@@ -5,7 +5,6 @@ using CounterStrikeSharp.API.Modules.Menu;
 using CounterStrikeSharp.API.ValveConstants.Protobuf;
 using Microsoft.Extensions.Logging;
 using SharedLibrary;
-using System.Text.Json;
 
 namespace AdminMenu
 {
@@ -58,23 +57,15 @@ namespace AdminMenu
             try
             {
                 string steamId = player.AuthorizedSteamID.SteamId2;
-                var bannedList = new Dictionary<string, BannedEntry>();
-
-                if (File.Exists(_bannedFilePath))
-                {
-                    string json = File.ReadAllText(_bannedFilePath);
-                    bannedList = JsonSerializer.Deserialize<Dictionary<string, BannedEntry>>(json, new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    }) ?? new Dictionary<string, BannedEntry>();
-                }
+                var bannedList = LoadBannedEntries() ?? [];
 
                 var newEntry = new BannedEntry
                 {
                     Identity = steamId,
                     Name = player.PlayerName,
                     BannedBy = adminPlayer.PlayerName,
-                    Expiration = banTime
+                    Expiration = banTime,
+                    BannedAt = Utils.GetServerTime()
                 };
 
                 _bannedEntry ??= [];
@@ -89,6 +80,72 @@ namespace AdminMenu
             catch (Exception ex)
             {
                 Logger?.LogError($"{PluginPrefix} Error banning player: {ex.Message}");
+            }
+        }
+
+        private Dictionary<string, BannedEntry>? LoadBannedEntries()
+        {
+            var bans = Utils.LoadDataFromFile<BannedEntry>(_bannedFilePath);
+            if (BanList.FillMissingBannedAt(bans, Utils.GetServerTime()))
+                Utils.WriteToFile(bans, _bannedFilePath);
+            return bans;
+        }
+
+        private void UnbanAction(CCSPlayerController adminPlayer, string filter = "")
+        {
+            var recentBans = BanList.GetRecentBans(LoadBannedEntries(), Utils.GetServerTime());
+            if (recentBans.Count == 0)
+            {
+                adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("NoRecentBans", BanList.UnbanMonthRange)}");
+                return;
+            }
+
+            recentBans = BanList.FilterBans(recentBans, filter);
+            if (recentBans.Count == 0)
+            {
+                adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("PlayerNotFound", filter)}");
+                return;
+            }
+
+            var unbanMenu = new CenterHtmlMenu(Msg.Get("MenuUnban"), this);
+            foreach (var ban in recentBans)
+            {
+                string steamId = ban.Key;
+                string name = string.IsNullOrWhiteSpace(ban.Value.Name) ? steamId : ban.Value.Name;
+                unbanMenu.AddMenuOption($"{name} ({ban.Value.BannedAt:yyyy-MM-dd})", (CCSPlayerController controller, ChatMenuOption option) =>
+                {
+                    UnbanPlayer(adminPlayer, steamId, name);
+                });
+            }
+
+            unbanMenu.PostSelectAction = PostSelectAction.Close;
+            MenuManager.OpenCenterHtmlMenu(this, adminPlayer, unbanMenu);
+        }
+
+        private void UnbanPlayer(CCSPlayerController adminPlayer, string steamId, string name)
+        {
+            try
+            {
+                lock (_dictionaryLock)
+                {
+                    var bannedList = LoadBannedEntries() ?? [];
+                    if (!bannedList.Remove(steamId))
+                    {
+                        adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("BanNotFound", name)}");
+                        _bannedEntry = bannedList;
+                        return;
+                    }
+
+                    Utils.WriteToFile(bannedList, _bannedFilePath);
+                    _bannedEntry = LoadBannedEntries();
+                }
+
+                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerUnbanned", name, adminPlayer.PlayerName)}");
+                Logger?.LogInformation($"{PluginPrefix} {name} ({steamId}) has been unbanned by {adminPlayer.PlayerName}.");
+            }
+            catch (Exception ex)
+            {
+                Logger?.LogError($"{PluginPrefix} Error unbanning player: {ex.Message}");
             }
         }
     }

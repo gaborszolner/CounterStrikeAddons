@@ -53,6 +53,10 @@
   <data name="Ban1Week" xml:space="preserve"><value>1 semana</value></data>
   <data name="BanPermanent" xml:space="preserve"><value>Permanente</value></data>
   <data name="PlayerBanned" xml:space="preserve"><value>{0} ha sido baneado por {1} hasta {2}.</value></data>
+  <data name="MenuUnban" xml:space="preserve"><value>Desbanear</value></data>
+  <data name="NoRecentBans" xml:space="preserve"><value>No se ha baneado a ningún jugador en los últimos {0} meses.</value></data>
+  <data name="PlayerUnbanned" xml:space="preserve"><value>{0} ha sido desbaneado por {1}.</value></data>
+  <data name="BanNotFound" xml:space="preserve"><value>{0} ya no está en la lista de baneos.</value></data>
   <data name="PlayerKicked" xml:space="preserve"><value>{0} ha sido expulsado por {1}.</value></data>
   <data name="PlayerKilled" xml:space="preserve"><value>{0} ha sido matado por {1}.</value></data>
   <data name="PlayerMuted" xml:space="preserve"><value>{0} ha sido silenciado por {1}.</value></data>
@@ -62,6 +66,17 @@
   <data name="PlayerDroppedWeapon" xml:space="preserve"><value>{0} ha soltado su arma: {1}</value></data>
   <data name="SetHPMenuTitle" xml:space="preserve"><value>Establecer nivel de HP para todos</value></data>
   <data name="HPSetForAll" xml:space="preserve"><value>El admin {0} estableció HP a {1} para todos.</value></data>
+  <data name="MenuServerCommands" xml:space="preserve"><value>Comandos del servidor</value></data>
+  <data name="MenuSetMoney" xml:space="preserve"><value>Establecer dinero</value></data>
+  <data name="MenuSetRoundTime" xml:space="preserve"><value>Establecer tiempo de ronda</value></data>
+  <data name="SetMoneyPrompt" xml:space="preserve"><value>Escribe en el chat el dinero para todos (0-{0}) en {1} segundos. Escribe !cancel para cancelar.</value></data>
+  <data name="SetRoundTimePrompt" xml:space="preserve"><value>Escribe en el chat el tiempo de ronda en minutos (máx. {0}) en {1} segundos. Escribe !cancel para cancelar.</value></data>
+  <data name="SetMoneyInvalid" xml:space="preserve"><value>Cantidad no válida. Escribe un número entero entre 0 y {0}, o !cancel.</value></data>
+  <data name="SetRoundTimeInvalid" xml:space="preserve"><value>Tiempo de ronda no válido. Escribe minutos mayores que 0 y como máximo {0}, o !cancel.</value></data>
+  <data name="MoneySetForAll" xml:space="preserve"><value>El admin {0} estableció el dinero de todos en ${1}.</value></data>
+  <data name="RoundTimeSet" xml:space="preserve"><value>El admin {0} estableció el tiempo de ronda en {1} minutos. Se aplica desde la próxima ronda.</value></data>
+  <data name="ServerCommandInputExpired" xml:space="preserve"><value>La entrada del comando del servidor ha caducado.</value></data>
+  <data name="ServerCommandInputCancelled" xml:space="preserve"><value>Entrada del comando del servidor cancelada.</value></data>
   <data name="ChooseTeam" xml:space="preserve"><value>Elige equipo</value></data>
   <data name="TeamTerrorist" xml:space="preserve"><value>Terrorista</value></data>
   <data name="TeamTerroristRespawn" xml:space="preserve"><value>Terrorista + Revivir</value></data>

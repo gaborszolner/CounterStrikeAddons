@@ -178,6 +178,18 @@
   <data name="PlayerBanned" xml:space="preserve">
     <value>{0} has been banned by {1} until {2}.</value>
   </data>
+  <data name="MenuUnban" xml:space="preserve">
+    <value>Unban</value>
+  </data>
+  <data name="NoRecentBans" xml:space="preserve">
+    <value>No players were banned in the last {0} months.</value>
+  </data>
+  <data name="PlayerUnbanned" xml:space="preserve">
+    <value>{0} has been unbanned by {1}.</value>
+  </data>
+  <data name="BanNotFound" xml:space="preserve">
+    <value>{0} is no longer in the ban list.</value>
+  </data>
 
   <!-- Action notifications: {0}=target, {1}=admin -->
   <data name="PlayerKicked" xml:space="preserve">
@@ -210,6 +222,39 @@
   <!-- {0}=admin name, {1}=HP value -->
   <data name="HPSetForAll" xml:space="preserve">
     <value>Admin {0} set HP to {1} for everyone.</value>
+  </data>
+  <data name="MenuServerCommands" xml:space="preserve">
+    <value>Server commands</value>
+  </data>
+  <data name="MenuSetMoney" xml:space="preserve">
+    <value>Set money</value>
+  </data>
+  <data name="MenuSetRoundTime" xml:space="preserve">
+    <value>Set round time</value>
+  </data>
+  <data name="SetMoneyPrompt" xml:space="preserve">
+    <value>Type the money amount for everyone in chat (0-{0}) within {1} seconds. Type !cancel to abort.</value>
+  </data>
+  <data name="SetRoundTimePrompt" xml:space="preserve">
+    <value>Type the round time in minutes in chat (max {0}) within {1} seconds. Type !cancel to abort.</value>
+  </data>
+  <data name="SetMoneyInvalid" xml:space="preserve">
+    <value>Invalid amount. Type a whole number between 0 and {0}, or !cancel.</value>
+  </data>
+  <data name="SetRoundTimeInvalid" xml:space="preserve">
+    <value>Invalid round time. Type a number of minutes greater than 0 and at most {0}, or !cancel.</value>
+  </data>
+  <data name="MoneySetForAll" xml:space="preserve">
+    <value>Admin {0} set everyone's money to ${1}.</value>
+  </data>
+  <data name="RoundTimeSet" xml:space="preserve">
+    <value>Admin {0} set the round time to {1} minutes. It applies from the next round.</value>
+  </data>
+  <data name="ServerCommandInputExpired" xml:space="preserve">
+    <value>Server command input expired.</value>
+  </data>
+  <data name="ServerCommandInputCancelled" xml:space="preserve">
+    <value>Server command input cancelled.</value>
   </data>
 
   <!-- Set Team -->

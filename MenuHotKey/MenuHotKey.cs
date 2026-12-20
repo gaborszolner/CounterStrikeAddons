@@ -23,6 +23,7 @@ namespace MenuHotKey
         {
             var config = ConfigLoader.Load<MenuHotKeyConfig>(ModuleDirectory, "MenuHotKeyConfig.json");
             SharedLibrary.Localizer.Initialize(config.Language);
+            Msg.Preload();
 
             RegisterEventHandler<EventPlayerConnect>(OnPlayerConnectFull);
             AddCommandListener("1", OnKeyPress);

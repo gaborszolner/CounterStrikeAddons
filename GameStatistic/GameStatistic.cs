@@ -38,6 +38,7 @@ namespace GameStatistic
             _mapStatFilePath = Path.Combine(ModuleDirectory, StatisticHelper.MapStatFileName);
             _config = ConfigLoader.Load<GameStatisticConfig>(ModuleDirectory, "GameStatisticConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
+            Msg.Preload();
             DeleteOldStatistics();
         }
 
@@ -85,6 +86,7 @@ namespace GameStatistic
                 {
                     _config = ConfigLoader.Load<GameStatisticConfig>(ModuleDirectory, "GameStatisticConfig.json");
                     SharedLibrary.Localizer.Initialize(_config.Language);
+                    Msg.Preload();
                     DeleteOldStatistics();
                     player.PrintToChat($"{PluginPrefix} {Msg.Get("ConfigsReloaded")}");
                 }
@@ -118,6 +120,7 @@ namespace GameStatistic
             _isWarmup = true;
             _config = ConfigLoader.Load<GameStatisticConfig>(ModuleDirectory, "GameStatisticConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
+            Msg.Preload();
             _mapStatFilePath = Path.Combine(ModuleDirectory, StatisticHelper.MapStatFileName);
             return HookResult.Continue;
         }

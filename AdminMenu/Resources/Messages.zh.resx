@@ -53,6 +53,10 @@
   <data name="Ban1Week" xml:space="preserve"><value>1周</value></data>
   <data name="BanPermanent" xml:space="preserve"><value>永久</value></data>
   <data name="PlayerBanned" xml:space="preserve"><value>{0}已被{1}封禁至{2}。</value></data>
+  <data name="MenuUnban" xml:space="preserve"><value>解除封禁</value></data>
+  <data name="NoRecentBans" xml:space="preserve"><value>过去{0}个月内没有被封禁的玩家。</value></data>
+  <data name="PlayerUnbanned" xml:space="preserve"><value>{0}已被{1}解除封禁。</value></data>
+  <data name="BanNotFound" xml:space="preserve"><value>{0}已不在封禁列表中。</value></data>
   <data name="PlayerKicked" xml:space="preserve"><value>{0}已被{1}踢出。</value></data>
   <data name="PlayerKilled" xml:space="preserve"><value>{0}已被{1}击杀。</value></data>
   <data name="PlayerMuted" xml:space="preserve"><value>{0}已被{1}禁言。</value></data>
@@ -62,6 +66,17 @@
   <data name="PlayerDroppedWeapon" xml:space="preserve"><value>{0}丢弃了武器: {1}</value></data>
   <data name="SetHPMenuTitle" xml:space="preserve"><value>为所有人设置血量</value></data>
   <data name="HPSetForAll" xml:space="preserve"><value>管理员{0}将所有人血量设置为{1}。</value></data>
+  <data name="MenuServerCommands" xml:space="preserve"><value>服务器命令</value></data>
+  <data name="MenuSetMoney" xml:space="preserve"><value>设置金钱</value></data>
+  <data name="MenuSetRoundTime" xml:space="preserve"><value>设置回合时间</value></data>
+  <data name="SetMoneyPrompt" xml:space="preserve"><value>请在{1}秒内在聊天中输入所有人的金钱（0-{0}）。输入 !cancel 取消。</value></data>
+  <data name="SetRoundTimePrompt" xml:space="preserve"><value>请在{1}秒内在聊天中输入回合时间（分钟，最多{0}）。输入 !cancel 取消。</value></data>
+  <data name="SetMoneyInvalid" xml:space="preserve"><value>金额无效。请输入0到{0}之间的整数，或输入 !cancel。</value></data>
+  <data name="SetRoundTimeInvalid" xml:space="preserve"><value>回合时间无效。请输入大于0且不超过{0}的分钟数，或输入 !cancel。</value></data>
+  <data name="MoneySetForAll" xml:space="preserve"><value>管理员{0}将所有人的金钱设置为${1}。</value></data>
+  <data name="RoundTimeSet" xml:space="preserve"><value>管理员{0}将回合时间设置为{1}分钟。从下一回合开始生效。</value></data>
+  <data name="ServerCommandInputExpired" xml:space="preserve"><value>服务器命令输入已过期。</value></data>
+  <data name="ServerCommandInputCancelled" xml:space="preserve"><value>服务器命令输入已取消。</value></data>
   <data name="ChooseTeam" xml:space="preserve"><value>选择队伍</value></data>
   <data name="TeamTerrorist" xml:space="preserve"><value>恐怖分子</value></data>
   <data name="TeamTerroristRespawn" xml:space="preserve"><value>恐怖分子 + 重生</value></data>

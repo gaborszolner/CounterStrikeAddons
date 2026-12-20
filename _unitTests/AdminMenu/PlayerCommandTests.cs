@@ -25,6 +25,7 @@ namespace _unitTests.AdminMenu
         [TestMethod]
         [DataRow("!KICK Alice Smith", "!kick", "Alice Smith", 2)]
         [DataRow(" !ban ", "!ban", "", 2)]
+        [DataRow("!UNBAN Alice", "!unban", "Alice", 2)]
         [DataRow("!kill Alice", "!kill", "Alice", 2)]
         [DataRow("!slap Alice", "!slap", "Alice", 2)]
         [DataRow("!dropweapon Alice", "!dropweapon", "Alice", 2)]
@@ -51,6 +52,47 @@ namespace _unitTests.AdminMenu
             Assert.IsTrue(global::AdminMenu.AdminMenu.TryParsePlayerCommand("!respawn Alice", levels, out _, out _, out var respawnLevel));
             Assert.AreEqual(4, kickLevel);
             Assert.AreEqual(1, respawnLevel);
+        }
+
+        [TestMethod]
+        [DataRow("0", 0)]
+        [DataRow(" 16000 ", 16000)]
+        [DataRow("65535", 65535)]
+        public void MoneyInputAcceptsWholeNumbersInRange(string input, int expected)
+        {
+            Assert.IsTrue(global::AdminMenu.AdminMenu.TryParseMoney(input, out var money));
+            Assert.AreEqual(expected, money);
+        }
+
+        [TestMethod]
+        [DataRow("-1")]
+        [DataRow("65536")]
+        [DataRow("1.5")]
+        [DataRow("abc")]
+        public void MoneyInputRejectsInvalidValues(string input)
+        {
+            Assert.IsFalse(global::AdminMenu.AdminMenu.TryParseMoney(input, out _));
+        }
+
+        [TestMethod]
+        [DataRow("2", 2f)]
+        [DataRow("1.5", 1.5f)]
+        [DataRow("1,5", 1.5f)]
+        [DataRow("60", 60f)]
+        public void RoundTimeInputAcceptsMinutesInRange(string input, float expected)
+        {
+            Assert.IsTrue(global::AdminMenu.AdminMenu.TryParseRoundTimeMinutes(input, out var minutes));
+            Assert.AreEqual(expected, minutes);
+        }
+
+        [TestMethod]
+        [DataRow("0")]
+        [DataRow("-2")]
+        [DataRow("60.5")]
+        [DataRow("two")]
+        public void RoundTimeInputRejectsInvalidValues(string input)
+        {
+            Assert.IsFalse(global::AdminMenu.AdminMenu.TryParseRoundTimeMinutes(input, out _));
         }
 
         [TestMethod]

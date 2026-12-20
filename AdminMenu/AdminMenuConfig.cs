@@ -17,6 +17,7 @@ namespace AdminMenu
     public class AdminLevelsConfig
     {
         public int Ban { get; set; } = 2;
+        public int UnBan { get; set; } = 2;
         public int Kick { get; set; } = 2;
         public int Kill { get; set; } = 2;
         public int Slap { get; set; } = 2;
@@ -29,7 +30,9 @@ namespace AdminMenu
         public int WeaponRestrict { get; set; } = 3;
         public int Respawn { get; set; } = 3;
         public int SetAdmin { get; set; } = 3;
-        public int SetHP { get; set; } = 3;
+        public int SetHP { get; set; } = 2;
+        public int SetMoney { get; set; } = 2;
+        public int SetRoundTime { get; set; } = 2;
         public int TeamShuffle { get; set; } = 3;
         public int MapHandler { get; set; } = 3;
         public int BotHandler { get; set; } = 1;

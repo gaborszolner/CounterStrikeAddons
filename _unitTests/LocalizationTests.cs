@@ -68,10 +68,26 @@ namespace _unitTests
             {
                 Localizer.Initialize("hu");
                 Assert.AreEqual("Nem vagy admin.", Msg<global::AdminMenu.AdminMenu>.Get("NotAdminError"));
+                Assert.AreEqual("Tiltás feloldása", Msg<global::AdminMenu.AdminMenu>.Get("MenuUnban"));
                 Assert.AreEqual("MissingKey", Msg<global::AdminMenu.AdminMenu>.Get("MissingKey"));
 
                 Localizer.Initialize(null);
                 Assert.AreEqual("You are not admin.", Msg<global::AdminMenu.AdminMenu>.Get("NotAdminError"));
+            }
+            finally
+            {
+                Localizer.Initialize(originalCulture);
+            }
+        }
+
+        [TestMethod]
+        public void Preload_LoadsTheConfiguredLanguageResources()
+        {
+            string originalCulture = Localizer.CurrentCulture.Name;
+            try
+            {
+                Localizer.Initialize("hu");
+                Assert.IsTrue(Msg<global::AdminMenu.AdminMenu>.Preload());
             }
             finally
             {

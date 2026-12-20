@@ -35,6 +35,7 @@ namespace SiteRestrict
         {
             _config = ConfigLoader.Load<SiteRestrictConfig>(ModuleDirectory, "SiteRestrictConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
+            Msg.Preload();
 
             RegisterListener<Listeners.OnMapStart>(OnMapStart);
             RegisterEventHandler<EventRoundAnnounceWarmup>(OnRoundAnnounceWarmup);
@@ -78,6 +79,7 @@ namespace SiteRestrict
                 {
                     _config = ConfigLoader.Load<SiteRestrictConfig>(ModuleDirectory, "SiteRestrictConfig.json");
                     SharedLibrary.Localizer.Initialize(_config.Language);
+                    Msg.Preload();
                     player.PrintToChat($"{PluginPrefix} {Msg.Get("ConfigsReloaded")}");
                 }
             }

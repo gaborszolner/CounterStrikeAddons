@@ -54,6 +54,7 @@ namespace RockTheVote
             _adminsFilePath = Path.Combine(ModuleDirectory, "..", "..", "configs", "admins.json");
             _mapListFilePath = Path.Combine(ModuleDirectory, MapListFileName);
             SharedLibrary.Localizer.Initialize(_config.Language);
+            Msg.Preload();
             SortMapList();
 
             RegisterListener<Listeners.OnMapStart>(OnMapStart);
@@ -148,6 +149,7 @@ namespace RockTheVote
 
             _config = ConfigLoader.Load<RtvConfig>(ModuleDirectory, ConfigFileName, migrateSharedConfig: false);
             SharedLibrary.Localizer.Initialize(_config.Language);
+            Msg.Preload();
             SortMapList();
             player.PrintToChat($"{PluginPrefix} {Msg.Get("ConfigsReloaded")}");
         }

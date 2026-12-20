@@ -29,6 +29,7 @@ namespace DamageReport
         {
             _config = ConfigLoader.Load<DamageReportConfig>(ModuleDirectory, "DamageReportConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
+            Msg.Preload();
 
             RegisterEventHandler<EventPlayerHurt>(OnPlayerHurt);
             RegisterEventHandler<EventPlayerDeath>(OnPlayerDeath);

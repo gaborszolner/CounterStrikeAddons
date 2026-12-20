@@ -157,6 +157,18 @@
   <data name="PlayerBanned" xml:space="preserve">
     <value>{0} ki lett tiltva {1} által {2}-ig.</value>
   </data>
+  <data name="MenuUnban" xml:space="preserve">
+    <value>Tiltás feloldása</value>
+  </data>
+  <data name="NoRecentBans" xml:space="preserve">
+    <value>Az elmúlt {0} hónapban nem volt kitiltott játékos.</value>
+  </data>
+  <data name="PlayerUnbanned" xml:space="preserve">
+    <value>{0} tiltását feloldotta {1}.</value>
+  </data>
+  <data name="BanNotFound" xml:space="preserve">
+    <value>{0} már nincs a tiltólistán.</value>
+  </data>
   <data name="PlayerKicked" xml:space="preserve">
     <value>{0} ki lett rúgva {1} által.</value>
   </data>
@@ -183,6 +195,39 @@
   </data>
   <data name="HPSetForAll" xml:space="preserve">
     <value>{0} admin beállította a HP-t {1}-re mindenki számára.</value>
+  </data>
+  <data name="MenuServerCommands" xml:space="preserve">
+    <value>Szerver parancsok</value>
+  </data>
+  <data name="MenuSetMoney" xml:space="preserve">
+    <value>Pénz beállítása</value>
+  </data>
+  <data name="MenuSetRoundTime" xml:space="preserve">
+    <value>Körídő beállítása</value>
+  </data>
+  <data name="SetMoneyPrompt" xml:space="preserve">
+    <value>Írd be a chatbe mindenki pénzét (0-{0}) {1} másodpercen belül. A !cancel paranccsal megszakíthatod.</value>
+  </data>
+  <data name="SetRoundTimePrompt" xml:space="preserve">
+    <value>Írd be a chatbe a körídőt percben (max. {0}) {1} másodpercen belül. A !cancel paranccsal megszakíthatod.</value>
+  </data>
+  <data name="SetMoneyInvalid" xml:space="preserve">
+    <value>Érvénytelen összeg. Adj meg egy egész számot 0 és {0} között, vagy írd be: !cancel.</value>
+  </data>
+  <data name="SetRoundTimeInvalid" xml:space="preserve">
+    <value>Érvénytelen körídő. Adj meg 0-nál nagyobb, legfeljebb {0} percet, vagy írd be: !cancel.</value>
+  </data>
+  <data name="MoneySetForAll" xml:space="preserve">
+    <value>{0} admin mindenki pénzét erre állította: ${1}.</value>
+  </data>
+  <data name="RoundTimeSet" xml:space="preserve">
+    <value>{0} admin a körídőt {1} percre állította. A következő körtől érvényes.</value>
+  </data>
+  <data name="ServerCommandInputExpired" xml:space="preserve">
+    <value>A szerver parancs bevitele lejárt.</value>
+  </data>
+  <data name="ServerCommandInputCancelled" xml:space="preserve">
+    <value>A szerver parancs bevitele megszakítva.</value>
   </data>
   <data name="ChooseTeam" xml:space="preserve">
     <value>Válassz csapatot</value>

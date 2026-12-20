@@ -40,6 +40,7 @@ namespace ReviveTeammate
         {
             _config = ConfigLoader.Load<ReviveTeammateConfig>(ModuleDirectory, "ReviveTeammateConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
+            Msg.Preload();
 
             RegisterEventHandler<EventPlayerDeath>(OnPlayerDeath);
             RegisterEventHandler<EventPlayerChat>(OnPlayerChat);
@@ -66,6 +67,7 @@ namespace ReviveTeammate
                 {
                     _config = ConfigLoader.Load<ReviveTeammateConfig>(ModuleDirectory, "ReviveTeammateConfig.json");
                     SharedLibrary.Localizer.Initialize(_config.Language);
+                    Msg.Preload();
                     player.PrintToChat($"{PluginPrefix} {Msg.Get("ConfigsReloaded")}");
                 }
             }
