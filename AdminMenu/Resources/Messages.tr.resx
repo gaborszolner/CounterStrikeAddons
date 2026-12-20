@@ -75,6 +75,10 @@
   <data name="SetRoundTimeInvalid" xml:space="preserve"><value>Geçersiz raunt süresi. 0'dan büyük ve en fazla {0} dakika yaz veya !cancel.</value></data>
   <data name="MoneySetForAll" xml:space="preserve"><value>Admin {0} herkesin parasını ${1} olarak ayarladı.</value></data>
   <data name="RoundTimeSet" xml:space="preserve"><value>Admin {0} raunt süresini {1} dakika olarak ayarladı. Bir sonraki rauntta geçerli olur.</value></data>
+  <data name="MenuSetBuyTime" xml:space="preserve"><value>Satın alma süresini ayarla</value></data>
+  <data name="SetBuyTimePrompt" xml:space="preserve"><value>{1} saniye içinde satın alma süresini saniye olarak sohbete yaz (en fazla {0}). İptal için !cancel yaz.</value></data>
+  <data name="SetBuyTimeInvalid" xml:space="preserve"><value>Geçersiz satın alma süresi. 0'dan büyük ve en fazla {0} olan tam saniye yaz veya !cancel.</value></data>
+  <data name="BuyTimeSet" xml:space="preserve"><value>Admin {0} satın alma süresini {1} saniye olarak ayarladı.</value></data>
   <data name="ServerCommandInputExpired" xml:space="preserve"><value>Sunucu komutu girişinin süresi doldu.</value></data>
   <data name="ServerCommandInputCancelled" xml:space="preserve"><value>Sunucu komutu girişi iptal edildi.</value></data>
   <data name="ChooseTeam" xml:space="preserve"><value>Takım seç</value></data>

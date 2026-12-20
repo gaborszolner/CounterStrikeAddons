@@ -223,6 +223,18 @@
   <data name="RoundTimeSet" xml:space="preserve">
     <value>{0} admin a körídőt {1} percre állította. A következő körtől érvényes.</value>
   </data>
+  <data name="MenuSetBuyTime" xml:space="preserve">
+    <value>Vásárlási idő beállítása</value>
+  </data>
+  <data name="SetBuyTimePrompt" xml:space="preserve">
+    <value>Írd be a chatbe a vásárlási időt másodpercben (max. {0}) {1} másodpercen belül. A !cancel paranccsal megszakíthatod.</value>
+  </data>
+  <data name="SetBuyTimeInvalid" xml:space="preserve">
+    <value>Érvénytelen vásárlási idő. Adj meg 0-nál nagyobb, legfeljebb {0} másodperces egész számot, vagy írd be: !cancel.</value>
+  </data>
+  <data name="BuyTimeSet" xml:space="preserve">
+    <value>{0} admin a vásárlási időt {1} másodpercre állította.</value>
+  </data>
   <data name="ServerCommandInputExpired" xml:space="preserve">
     <value>A szerver parancs bevitele lejárt.</value>
   </data>

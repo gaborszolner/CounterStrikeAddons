@@ -250,6 +250,18 @@
   <data name="RoundTimeSet" xml:space="preserve">
     <value>Admin {0} set the round time to {1} minutes. It applies from the next round.</value>
   </data>
+  <data name="MenuSetBuyTime" xml:space="preserve">
+    <value>Set buy time</value>
+  </data>
+  <data name="SetBuyTimePrompt" xml:space="preserve">
+    <value>Type the buy time in seconds in chat (max {0}) within {1} seconds. Type !cancel to abort.</value>
+  </data>
+  <data name="SetBuyTimeInvalid" xml:space="preserve">
+    <value>Invalid buy time. Type a whole number of seconds greater than 0 and at most {0}, or !cancel.</value>
+  </data>
+  <data name="BuyTimeSet" xml:space="preserve">
+    <value>Admin {0} set the buy time to {1} seconds.</value>
+  </data>
   <data name="ServerCommandInputExpired" xml:space="preserve">
     <value>Server command input expired.</value>
   </data>

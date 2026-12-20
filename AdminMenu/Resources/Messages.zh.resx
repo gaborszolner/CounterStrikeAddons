@@ -75,6 +75,10 @@
   <data name="SetRoundTimeInvalid" xml:space="preserve"><value>回合时间无效。请输入大于0且不超过{0}的分钟数，或输入 !cancel。</value></data>
   <data name="MoneySetForAll" xml:space="preserve"><value>管理员{0}将所有人的金钱设置为${1}。</value></data>
   <data name="RoundTimeSet" xml:space="preserve"><value>管理员{0}将回合时间设置为{1}分钟。从下一回合开始生效。</value></data>
+  <data name="MenuSetBuyTime" xml:space="preserve"><value>设置购买时间</value></data>
+  <data name="SetBuyTimePrompt" xml:space="preserve"><value>请在{1}秒内在聊天中输入购买时间（秒，最多{0}）。输入 !cancel 取消。</value></data>
+  <data name="SetBuyTimeInvalid" xml:space="preserve"><value>购买时间无效。请输入大于0且不超过{0}的整数秒，或输入 !cancel。</value></data>
+  <data name="BuyTimeSet" xml:space="preserve"><value>管理员{0}将购买时间设置为{1}秒。</value></data>
   <data name="ServerCommandInputExpired" xml:space="preserve"><value>服务器命令输入已过期。</value></data>
   <data name="ServerCommandInputCancelled" xml:space="preserve"><value>服务器命令输入已取消。</value></data>
   <data name="ChooseTeam" xml:space="preserve"><value>选择队伍</value></data>

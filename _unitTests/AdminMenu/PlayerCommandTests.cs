@@ -96,6 +96,27 @@ namespace _unitTests.AdminMenu
         }
 
         [TestMethod]
+        [DataRow("1", 1)]
+        [DataRow(" 45 ", 45)]
+        [DataRow("3600", 3600)]
+        public void BuyTimeInputAcceptsWholeSecondsInRange(string input, int expected)
+        {
+            Assert.IsTrue(global::AdminMenu.AdminMenu.TryParseBuyTimeSeconds(input, out var seconds));
+            Assert.AreEqual(expected, seconds);
+        }
+
+        [TestMethod]
+        [DataRow("0")]
+        [DataRow("-5")]
+        [DataRow("3601")]
+        [DataRow("1.5")]
+        [DataRow("abc")]
+        public void BuyTimeInputRejectsInvalidValues(string input)
+        {
+            Assert.IsFalse(global::AdminMenu.AdminMenu.TryParseBuyTimeSeconds(input, out _));
+        }
+
+        [TestMethod]
         [DataRow("")]
         [DataRow("!kickall Alice")]
         [DataRow("kick Alice")]

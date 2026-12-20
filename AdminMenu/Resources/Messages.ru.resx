@@ -75,6 +75,10 @@
   <data name="SetRoundTimeInvalid" xml:space="preserve"><value>Неверное время раунда. Введите больше 0 и не более {0} минут или !cancel.</value></data>
   <data name="MoneySetForAll" xml:space="preserve"><value>Администратор {0} установил всем ${1}.</value></data>
   <data name="RoundTimeSet" xml:space="preserve"><value>Администратор {0} установил время раунда {1} мин. Действует со следующего раунда.</value></data>
+  <data name="MenuSetBuyTime" xml:space="preserve"><value>Установить время закупки</value></data>
+  <data name="SetBuyTimePrompt" xml:space="preserve"><value>Введите в чат время закупки в секундах (макс. {0}) в течение {1} сек. Введите !cancel для отмены.</value></data>
+  <data name="SetBuyTimeInvalid" xml:space="preserve"><value>Неверное время закупки. Введите целое число секунд больше 0 и не более {0} или !cancel.</value></data>
+  <data name="BuyTimeSet" xml:space="preserve"><value>Администратор {0} установил время закупки {1} сек.</value></data>
   <data name="ServerCommandInputExpired" xml:space="preserve"><value>Время ввода команды сервера истекло.</value></data>
   <data name="ServerCommandInputCancelled" xml:space="preserve"><value>Ввод команды сервера отменён.</value></data>
   <data name="ChooseTeam" xml:space="preserve"><value>Выберите команду</value></data>

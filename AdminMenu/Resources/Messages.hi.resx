@@ -75,6 +75,10 @@
   <data name="SetRoundTimeInvalid" xml:space="preserve"><value>अमान्य राउंड समय। 0 से अधिक और अधिकतम {0} मिनट लिखें, या !cancel।</value></data>
   <data name="MoneySetForAll" xml:space="preserve"><value>एडमिन {0} ने सभी के पैसे ${1} सेट किए।</value></data>
   <data name="RoundTimeSet" xml:space="preserve"><value>एडमिन {0} ने राउंड समय {1} मिनट सेट किया। यह अगले राउंड से लागू होगा।</value></data>
+  <data name="MenuSetBuyTime" xml:space="preserve"><value>खरीद समय सेट करें</value></data>
+  <data name="SetBuyTimePrompt" xml:space="preserve"><value>{1} सेकंड के भीतर चैट में खरीद समय सेकंड में लिखें (अधिकतम {0})। रद्द करने के लिए !cancel लिखें।</value></data>
+  <data name="SetBuyTimeInvalid" xml:space="preserve"><value>अमान्य खरीद समय। 0 से अधिक और अधिकतम {0} सेकंड की पूर्ण संख्या लिखें, या !cancel।</value></data>
+  <data name="BuyTimeSet" xml:space="preserve"><value>एडमिन {0} ने खरीद समय {1} सेकंड सेट किया।</value></data>
   <data name="ServerCommandInputExpired" xml:space="preserve"><value>सर्वर कमांड इनपुट की समय-सीमा समाप्त हो गई।</value></data>
   <data name="ServerCommandInputCancelled" xml:space="preserve"><value>सर्वर कमांड इनपुट रद्द किया गया।</value></data>
   <data name="ChooseTeam" xml:space="preserve"><value>टीम चुनें</value></data>

@@ -75,6 +75,10 @@
   <data name="SetRoundTimeInvalid" xml:space="preserve"><value>Ungültige Rundenzeit. Gib Minuten größer als 0 und höchstens {0} ein oder !cancel.</value></data>
   <data name="MoneySetForAll" xml:space="preserve"><value>Admin {0} hat das Geld aller Spieler auf ${1} gesetzt.</value></data>
   <data name="RoundTimeSet" xml:space="preserve"><value>Admin {0} hat die Rundenzeit auf {1} Minuten gesetzt. Gilt ab der nächsten Runde.</value></data>
+  <data name="MenuSetBuyTime" xml:space="preserve"><value>Kaufzeit setzen</value></data>
+  <data name="SetBuyTimePrompt" xml:space="preserve"><value>Gib die Kaufzeit in Sekunden im Chat ein (max. {0}), innerhalb von {1} Sekunden. Mit !cancel abbrechen.</value></data>
+  <data name="SetBuyTimeInvalid" xml:space="preserve"><value>Ungültige Kaufzeit. Gib eine ganze Zahl an Sekunden größer als 0 und höchstens {0} ein oder !cancel.</value></data>
+  <data name="BuyTimeSet" xml:space="preserve"><value>Admin {0} hat die Kaufzeit auf {1} Sekunden gesetzt.</value></data>
   <data name="ServerCommandInputExpired" xml:space="preserve"><value>Eingabe für Serverbefehl abgelaufen.</value></data>
   <data name="ServerCommandInputCancelled" xml:space="preserve"><value>Eingabe für Serverbefehl abgebrochen.</value></data>
   <data name="ChooseTeam" xml:space="preserve"><value>Team auswählen</value></data>

@@ -11,12 +11,14 @@ namespace AdminMenu
     {
         internal const int MaxMoney = 65535;
         internal const float MaxRoundTimeMinutes = 60f;
+        internal const int MaxBuyTimeSeconds = 3600;
         private const int ServerCommandInputTimeoutSeconds = 60;
 
         private enum ServerCommandInput
         {
             Money,
-            RoundTime
+            RoundTime,
+            BuyTime
         }
 
         private static readonly Dictionary<string, (ServerCommandInput Kind, DateTime Expiration)> _pendingServerCommandInput = [];
@@ -25,8 +27,15 @@ namespace AdminMenu
         private static bool CanUseServerCommands(int adminLevel)
         {
             var levels = AdminLevels;
-            return adminLevel >= Math.Min(levels.SetHP, Math.Min(levels.SetMoney, levels.SetRoundTime));
+            return adminLevel >= new[] { levels.SetHP, levels.SetMoney, levels.SetRoundTime, levels.SetBuyTime }.Min();
         }
+
+        private static int GetServerCommandLevel(ServerCommandInput kind) => kind switch
+        {
+            ServerCommandInput.Money => AdminLevels.SetMoney,
+            ServerCommandInput.RoundTime => AdminLevels.SetRoundTime,
+            _ => AdminLevels.SetBuyTime
+        };
 
         private void ServerCommandsAction(CCSPlayerController adminPlayer, ChatMenuOption option)
         {
@@ -40,6 +49,8 @@ namespace AdminMenu
                 menu.AddMenuOption(Msg.Get("MenuSetMoney"), (player, _) => StartServerCommandInput(player, ServerCommandInput.Money));
             if (adminLevel >= levels.SetRoundTime)
                 menu.AddMenuOption(Msg.Get("MenuSetRoundTime"), (player, _) => StartServerCommandInput(player, ServerCommandInput.RoundTime));
+            if (adminLevel >= levels.SetBuyTime)
+                menu.AddMenuOption(Msg.Get("MenuSetBuyTime"), (player, _) => StartServerCommandInput(player, ServerCommandInput.BuyTime));
 
             MenuManager.OpenCenterHtmlMenu(this, adminPlayer, menu);
         }
@@ -57,9 +68,12 @@ namespace AdminMenu
                 _pendingServerCommandInput[adminSteam2] = (kind, Utils.GetServerTime().AddSeconds(ServerCommandInputTimeoutSeconds));
             }
 
-            string prompt = kind == ServerCommandInput.Money
-                ? Msg.Get("SetMoneyPrompt", MaxMoney, ServerCommandInputTimeoutSeconds)
-                : Msg.Get("SetRoundTimePrompt", MaxRoundTimeMinutes, ServerCommandInputTimeoutSeconds);
+            string prompt = kind switch
+            {
+                ServerCommandInput.Money => Msg.Get("SetMoneyPrompt", MaxMoney, ServerCommandInputTimeoutSeconds),
+                ServerCommandInput.RoundTime => Msg.Get("SetRoundTimePrompt", MaxRoundTimeMinutes, ServerCommandInputTimeoutSeconds),
+                _ => Msg.Get("SetBuyTimePrompt", MaxBuyTimeSeconds, ServerCommandInputTimeoutSeconds)
+            };
             adminPlayer.PrintToChat($"{PluginPrefix} {prompt}");
         }
 
@@ -96,9 +110,7 @@ namespace AdminMenu
                 return false;
 
             // The admin level may have changed since the menu was opened
-            var levels = AdminLevels;
-            int requiredLevel = kind == ServerCommandInput.Money ? levels.SetMoney : levels.SetRoundTime;
-            if (GetAdminLevel(adminPlayer) < requiredLevel)
+            if (GetAdminLevel(adminPlayer) < GetServerCommandLevel(kind))
             {
                 RemovePendingServerCommandInput(adminSteam2);
                 adminPlayer.PrintToChat(Msg.Get("NotAdminError"));
@@ -115,7 +127,7 @@ namespace AdminMenu
                 RemovePendingServerCommandInput(adminSteam2);
                 SetMoneyForAll(adminPlayer, money);
             }
-            else
+            else if (kind == ServerCommandInput.RoundTime)
             {
                 if (!TryParseRoundTimeMinutes(input, out float minutes))
                 {
@@ -124,6 +136,16 @@ namespace AdminMenu
                 }
                 RemovePendingServerCommandInput(adminSteam2);
                 SetRoundTime(adminPlayer, minutes);
+            }
+            else
+            {
+                if (!TryParseBuyTimeSeconds(input, out int seconds))
+                {
+                    adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("SetBuyTimeInvalid", MaxBuyTimeSeconds)}");
+                    return true;
+                }
+                RemovePendingServerCommandInput(adminSteam2);
+                SetBuyTime(adminPlayer, seconds);
             }
 
             return true;
@@ -145,6 +167,9 @@ namespace AdminMenu
             bool parsed = float.TryParse(input.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out minutes);
             return parsed && minutes > 0 && minutes <= MaxRoundTimeMinutes;
         }
+
+        internal static bool TryParseBuyTimeSeconds(string input, out int seconds)
+            => int.TryParse(input.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out seconds) && seconds > 0 && seconds <= MaxBuyTimeSeconds;
 
         private static void SetMoneyForAll(CCSPlayerController adminPlayer, int money)
         {
@@ -173,6 +198,12 @@ namespace AdminMenu
             Server.ExecuteCommand($"mp_roundtime_defuse {value}");
             Server.ExecuteCommand($"mp_roundtime_hostage {value}");
             Server.PrintToChatAll(Msg.Get("RoundTimeSet", adminPlayer.PlayerName, value));
+        }
+
+        private static void SetBuyTime(CCSPlayerController adminPlayer, int seconds)
+        {
+            Server.ExecuteCommand($"mp_buytime {seconds}");
+            Server.PrintToChatAll(Msg.Get("BuyTimeSet", adminPlayer.PlayerName, seconds));
         }
     }
 }

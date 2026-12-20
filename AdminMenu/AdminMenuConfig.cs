@@ -33,6 +33,7 @@ namespace AdminMenu
         public int SetHP { get; set; } = 2;
         public int SetMoney { get; set; } = 2;
         public int SetRoundTime { get; set; } = 2;
+        public int SetBuyTime { get; set; } = 2;
         public int TeamShuffle { get; set; } = 3;
         public int MapHandler { get; set; } = 3;
         public int BotHandler { get; set; } = 1;
