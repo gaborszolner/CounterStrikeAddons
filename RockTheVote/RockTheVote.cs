@@ -55,6 +55,7 @@ namespace RockTheVote
             _mapListFilePath = Path.Combine(ModuleDirectory, MapListFileName);
             SharedLibrary.Localizer.Initialize(_config.Language);
             Msg.Preload();
+            SharedLibrary.NativeWarmup.Run(Logger, ModuleName);
             SortMapList();
 
             RegisterListener<Listeners.OnMapStart>(OnMapStart);

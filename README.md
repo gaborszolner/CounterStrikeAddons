@@ -84,7 +84,7 @@ An in-game admin menu accessible via the `!admin` chat command.
 - Team shuffle (configurable; requires the GameStatistic stat file to balance teams by skill)
 - Add / kick bots
 - Set admin level for a player
-- **Server commands** submenu: set everyone's HP, set everyone's money (amount typed in chat, 0–65535; `mp_maxmoney` is raised if needed), set the round time in minutes (typed in chat, max 60; applies from the next round). Type `!cancel` to abort chat input; it expires after 60 seconds. Levels: `SetHP`, `SetMoney`, `SetRoundTime` (default 3)
+- **Server commands** submenu: set everyone's HP, set everyone's money (amount typed in chat, 0–65535; `mp_maxmoney` is raised if needed), set the round time in minutes (typed in chat, max 60; applies from the next round). Type `!cancel` to abort chat input; it expires after 60 seconds. Levels: `SetHP`, `SetMoney`, `SetRoundTime` (default 2)
 - Weapon (un)restrict — for the current map or all maps
 - Welcome message or ban message shown on connect (configurable)
 - Start a player vote/poll with a custom question and up to 4 options (`!vote` command)

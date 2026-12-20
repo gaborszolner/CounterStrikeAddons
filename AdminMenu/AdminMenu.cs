@@ -71,6 +71,7 @@ namespace AdminMenu
             _config = ConfigLoader.Load<AdminMenuConfig>(ModuleDirectory, "AdminMenuConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
             Msg.Preload();
+            SharedLibrary.NativeWarmup.Run(Logger, ModuleName);
 
             _adminEntry = Utils.LoadDataFromFile<AdminEntry>(_adminsFilePath);
             _bannedEntry = LoadBannedEntries();
