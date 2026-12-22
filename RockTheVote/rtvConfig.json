@@ -12,5 +12,6 @@
   "MapsToShow": 8,
   "MapsInCoolDown": 3,
   "MapSortOrder": "Usage",
+  "MapListFix": true,
   "Language": "en"
 }

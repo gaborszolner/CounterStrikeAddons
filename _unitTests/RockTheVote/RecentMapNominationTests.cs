@@ -42,6 +42,27 @@ namespace _unitTests.RockTheVote
         }
 
         [TestMethod]
+        public void AddRecentMap_MovesReplayedMapToFrontAndKeepsCurrentPlusCooldown()
+        {
+            var recent = new List<string> { "de_inferno", "de_mirage", "de_dust2" };
+
+            global::RockTheVote.RockTheVote.AddRecentMap(recent, "DE_MIRAGE", 1);
+
+            CollectionAssert.AreEqual(new[] { "DE_MIRAGE", "de_inferno" }, recent);
+        }
+
+        [TestMethod]
+        public void GetCooldownMaps_SkipsCurrentMapAndTakesConfiguredCount()
+        {
+            // During warmup the new map is not marked as played yet, so it is not the first entry
+            var cooldown = RockTheVotePlugin.GetCooldownMaps(["de_inferno", "de_mirage", "de_dust2"], "de_nuke", 2);
+            CollectionAssert.AreEqual(new[] { "de_inferno", "de_mirage" }, cooldown);
+
+            cooldown = RockTheVotePlugin.GetCooldownMaps(["DE_NUKE", "de_inferno", "de_mirage"], "de_nuke", 2);
+            CollectionAssert.AreEqual(new[] { "de_inferno", "de_mirage" }, cooldown);
+        }
+
+        [TestMethod]
         [DataRow("")]
         [DataRow("de")]
         [DataRow("es")]

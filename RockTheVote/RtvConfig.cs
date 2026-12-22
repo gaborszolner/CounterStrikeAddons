@@ -15,6 +15,7 @@ namespace RockTheVote
         public int MapsToShow { get; set; } = 8;
         public int MapsInCoolDown { get; set; } = 3;
         public string MapSortOrder { get; set; } = "Usage";
+        public bool MapListFix { get; set; } = true;
         public string Language { get; set; } = "en";
 
     }

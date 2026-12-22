@@ -290,11 +290,14 @@ Built-in maps use `changelevel`, maps with a workshop ID use `host_workshop_map 
 | `VotingSecondLimit` | `30` | Duration of the map vote in seconds (minimum 5) |
 | `CloseVotingMenuAfterVote` | `true` | Close the vote menu after voting (players can use `!revote` to change their vote) |
 | `MapsToShow` | `8` | Number of maps in the vote (also the maximum number of different nominated maps) |
-| `MapsInCoolDown` | `3` | Number of previously played maps excluded from nominations and votes |
+| `MapsInCoolDown` | `3` | Number of previously played maps excluded from nominations and votes (a map counts as played once a non-warmup round starts on it) |
 | `MapSortOrder` | `None` | `None` keeps the file unchanged; `Name` sorts alphabetically; `Usage` puts least recently played maps first using GameStatistic's `mapStatistic.json` |
+| `MapListFix` | `true` | When RockTheVote changes to a workshop map whose real map name differs from the name in `maplist.txt`, rename the entry to the real name |
 | `Language` | `en` | Message language |
 
 Sorting updates `maplist.txt` when the plugin loads, after `!reload`, and at each round start. Comment lines are kept at the top. `Usage` requires the GameStatistic map statistics file; missing or invalid files and invalid sort modes are logged. Once GameStatistic's `MinimumPlayerCountToStatistic` is reached outside warmup, the current map is marked as played at round start, so `Usage` moves it to the end of the list.
+
+The recently played maps are saved to `rtvState.json` in the plugin folder, so they survive plugin reloads and server restarts. Workshop maps can have a different real map name than the one written in `maplist.txt`; when RockTheVote changes to such a map and `MapListFix` is enabled, it renames the entry in `maplist.txt` to the real map name (the workshop ID and position are kept) and logs the change.
 
 It is **strongly recommended** to use the [MenuHotKey](#menuhotkey) plugin alongside this one so maps can be selected instantly from the pop-up menu.
 

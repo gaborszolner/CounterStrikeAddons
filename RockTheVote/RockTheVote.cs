@@ -24,17 +24,25 @@ namespace RockTheVote
 
         private const string ConfigFileName = "rtvConfig.json";
         private const string MapListFileName = "maplist.txt";
+        private const string StateFileName = "rtvState.json";
         private const float MapChangeDelaySeconds = 5.0f;
+        // Workshop maps may need to be downloaded before they start
+        private static readonly TimeSpan PendingMapChangeTimeout = TimeSpan.FromMinutes(5);
 
         private static RtvConfig _config = new();
         private static string _adminsFilePath = string.Empty;
         private static string _mapListFilePath = string.Empty;
+        private static string _statePath = string.Empty;
+        private static RtvState _state = new();
+        private static (string Map, DateTime RequestedAt)? _pendingMapChange = null;
         private static bool _isWarmup = false;
 
         private static string? _nextMap = null;
         private static readonly Dictionary<ulong, string> _nominatedMaps = [];
         private static readonly HashSet<ulong> _rtvPlayers = [];
         private static readonly List<string> _recentMaps = [];
+        private static string? _currentMap = null;
+        private static bool _currentMapMarkedPlayed = false;
 
         private static bool _voteInProgress = false;
         private static bool _rtvTriggered = false;
@@ -53,6 +61,8 @@ namespace RockTheVote
             _config = ConfigLoader.Load<RtvConfig>(ModuleDirectory, ConfigFileName, migrateSharedConfig: false);
             _adminsFilePath = Path.Combine(ModuleDirectory, "..", "..", "configs", "admins.json");
             _mapListFilePath = Path.Combine(ModuleDirectory, MapListFileName);
+            _statePath = Path.Combine(ModuleDirectory, StateFileName);
+            LoadState();
             SharedLibrary.Localizer.Initialize(_config.Language);
             Msg.Preload();
             SharedLibrary.NativeWarmup.Run(Logger, ModuleName);
@@ -87,17 +97,109 @@ namespace RockTheVote
             _isRtvVote = false;
             _changeMapAfterVote = false;
             _mapChangeScheduled = false;
+            _currentMap = string.IsNullOrWhiteSpace(mapName) ? null : mapName;
+            _currentMapMarkedPlayed = false;
+            if (_currentMap is not null)
+                FixMapListName(_currentMap);
 
-            if (string.IsNullOrWhiteSpace(mapName))
+            Logger?.LogInformation("{PluginPrefix} Map started: {Map}. Recently played: {RecentMaps}", PluginPrefix, mapName, string.Join(", ", _recentMaps));
+        }
+
+        // Workshop maps can have a different real map name than the one written in maplist.txt.
+        // When this plugin changed to the map, the map list entry is corrected to the real name.
+        private void FixMapListName(string startedMap)
+        {
+            var pending = _pendingMapChange;
+            _pendingMapChange = null;
+            if (!_config.MapListFix || pending is null || DateTime.UtcNow - pending.Value.RequestedAt > PendingMapChangeTimeout
+                || pending.Value.Map.Equals(startedMap, StringComparison.Ordinal)
+                || !ReadMapsFromFile().TryGetValue(pending.Value.Map, out var workshopId) || string.IsNullOrWhiteSpace(workshopId))
+            {
+                return;
+            }
+
+            try
+            {
+                if (!MapListFile.TryRenameMap(_mapListFilePath, pending.Value.Map, startedMap))
+                    return;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Logger.LogError(ex, "{PluginPrefix} Failed to rename {OldName} to {NewName} in {MapList}", PluginPrefix, pending.Value.Map, startedMap, _mapListFilePath);
+                return;
+            }
+
+            Logger.LogInformation("{PluginPrefix} Map list entry {OldName} renamed to the real map name {NewName}", PluginPrefix, pending.Value.Map, startedMap);
+            for (int i = 0; i < _recentMaps.Count; i++)
+            {
+                if (_recentMaps[i].Equals(pending.Value.Map, StringComparison.OrdinalIgnoreCase))
+                    _recentMaps[i] = startedMap;
+            }
+            SaveState();
+        }
+
+        private static string CurrentMapListName => _currentMap ?? Server.MapName;
+
+        private void LoadState()
+        {
+            try
+            {
+                _state = RtvState.Load(_statePath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+            {
+                Logger.LogError(ex, "{PluginPrefix} Failed to read {StateFile}", PluginPrefix, _statePath);
+                _state = new RtvState();
+            }
+
+            _recentMaps.Clear();
+            _recentMaps.AddRange(_state.RecentMaps);
+        }
+
+        private void SaveState()
+        {
+            _state.RecentMaps = [.. _recentMaps];
+            try
+            {
+                _state.Save(_statePath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Logger.LogError(ex, "{PluginPrefix} Failed to write {StateFile}", PluginPrefix, _statePath);
+            }
+        }
+
+        // A map only counts as played once a real (non-warmup) round starts on it, so maps that were loaded briefly
+        // (e.g. an empty server waking up or a startup map switch) do not block nominations
+        private void MarkCurrentMapPlayed()
+        {
+            if (_currentMapMarkedPlayed || _currentMap is null)
                 return;
 
-            _recentMaps.RemoveAll(m => m.Equals(mapName, StringComparison.OrdinalIgnoreCase));
-            _recentMaps.Insert(0, mapName);
+            _currentMapMarkedPlayed = true;
+            AddRecentMap(_recentMaps, _currentMap, _config.MapsInCoolDown);
+            SaveState();
+            Logger?.LogInformation("{PluginPrefix} Map marked as played: {Map}. Recently played: {RecentMaps}", PluginPrefix, _currentMap, string.Join(", ", _recentMaps));
+        }
 
-            // The current map is always excluded, so keep it plus the configured number of previous maps
-            int keep = Math.Max(0, _config.MapsInCoolDown) + 1;
-            if (_recentMaps.Count > keep)
-                _recentMaps.RemoveRange(keep, _recentMaps.Count - keep);
+        public static void AddRecentMap(List<string> recentMaps, string map, int mapsInCoolDown)
+        {
+            recentMaps.RemoveAll(m => m.Equals(map, StringComparison.OrdinalIgnoreCase));
+            recentMaps.Insert(0, map);
+
+            // Keep the current map plus the configured number of previous maps
+            int keep = Math.Max(0, mapsInCoolDown) + 1;
+            if (recentMaps.Count > keep)
+                recentMaps.RemoveRange(keep, recentMaps.Count - keep);
+        }
+
+        // The current map is always excluded separately; these are the previous maps still in cooldown
+        public static List<string> GetCooldownMaps(IEnumerable<string> recentMaps, string? currentMap, int mapsInCoolDown)
+        {
+            return recentMaps
+                .Where(m => !m.Equals(currentMap, StringComparison.OrdinalIgnoreCase))
+                .Take(Math.Max(0, mapsInCoolDown))
+                .ToList();
         }
 
         private HookResult OnPlayerChat(EventPlayerChat @event, GameEventInfo info)
@@ -271,7 +373,8 @@ namespace RockTheVote
                     return;
                 }
 
-                var recentMaps = FindRecentlyPlayedMaps(ReadMapsFromFile().Keys, _recentMaps, mapFilter);
+                var unavailableMaps = GetCooldownMaps(_recentMaps, CurrentMapListName, _config.MapsInCoolDown).Append(CurrentMapListName);
+                var recentMaps = FindRecentlyPlayedMaps(ReadMapsFromFile().Keys, unavailableMaps, mapFilter);
                 player.PrintToChat($"{PluginPrefix} {(recentMaps.Count > 0 ? Msg.Get("MapRecentlyPlayed", string.Join(", ", recentMaps)) : Msg.Get("MapNotFound", mapFilter))}");
                 return;
             }
@@ -674,6 +777,7 @@ namespace RockTheVote
         private void ChangeMap(string map)
         {
             ReadMapsFromFile().TryGetValue(map, out var workshopId);
+            _pendingMapChange = (map, DateTime.UtcNow);
 
             if (Server.IsMapValid(map))
             {
@@ -697,6 +801,9 @@ namespace RockTheVote
         {
             // Wait for GameStatistic to update the current map's lastPlayed value in this round start
             Server.NextFrame(SortMapList);
+            if (!IsWarmupNow())
+                MarkCurrentMapPlayed();
+
             if (_isWarmup || !_config.EnableEndOfMapVote || _endOfMapVoteStarted || _voteInProgress || _nextMap is not null)
                 return HookResult.Continue;
 
@@ -708,6 +815,10 @@ namespace RockTheVote
 
             return HookResult.Continue;
         }
+
+        // The warmup events are not fired reliably right after a server start, so prefer the game rules
+        private static bool IsWarmupNow()
+            => Utilities.FindAllEntitiesByDesignerName<CCSGameRulesProxy>("cs_gamerules").FirstOrDefault()?.GameRules?.WarmupPeriod ?? _isWarmup;
 
         private static bool IsMatchEndingWithinConfiguredRounds()
         {
@@ -814,9 +925,11 @@ namespace RockTheVote
 
         private List<string> GetAvailableMaps()
         {
+            string currentMap = CurrentMapListName;
+            var cooldownMaps = GetCooldownMaps(_recentMaps, currentMap, _config.MapsInCoolDown);
             return ReadMapsFromFile().Keys
-                .Where(m => !_recentMaps.Contains(m, StringComparer.OrdinalIgnoreCase))
-                .Where(m => !m.Equals(Server.MapName, StringComparison.OrdinalIgnoreCase))
+                .Where(m => !cooldownMaps.Contains(m, StringComparer.OrdinalIgnoreCase))
+                .Where(m => !m.Equals(currentMap, StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
 

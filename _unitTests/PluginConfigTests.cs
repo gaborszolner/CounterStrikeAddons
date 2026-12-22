@@ -26,7 +26,7 @@ namespace _unitTests
             yield return [typeof(global::MenuHotKey.MenuHotKeyConfig), new[] { "Language" }];
             yield return [typeof(global::QuickDefuse.QuickDefuseConfig), new[] { "Language" }];
             yield return [typeof(global::ReviveTeammate.ReviveTeammateConfig), new[] { "CanReviveTeammate", "ReviveHoldDurationSeconds", "ReviveDeathWindowSeconds", "ReviveHP", "Language" }];
-            yield return [typeof(global::RockTheVote.RtvConfig), new[] { "EnableRtv", "EnableRtvInWarmup", "MinimumRtvPercentage", "ChangeMapImmediatelyAfterRtv", "EnableNominate", "EnableNominateInWarmup", "EnableEndOfMapVote", "EndOfMapVoteRoundsBeforeEnd", "VotingSecondLimit", "CloseVotingMenuAfterVote", "MapsToShow", "MapsInCoolDown", "MapSortOrder", "Language" }];
+            yield return [typeof(global::RockTheVote.RtvConfig), new[] { "EnableRtv", "EnableRtvInWarmup", "MinimumRtvPercentage", "ChangeMapImmediatelyAfterRtv", "EnableNominate", "EnableNominateInWarmup", "EnableEndOfMapVote", "EndOfMapVoteRoundsBeforeEnd", "VotingSecondLimit", "CloseVotingMenuAfterVote", "MapsToShow", "MapsInCoolDown", "MapSortOrder", "MapListFix", "Language" }];
             yield return [typeof(global::SiteRestrict.SiteRestrictConfig), new[] { "MinCTsForSiteRestrict", "Language" }];
             yield return [typeof(global::SpamFilter.SpamFilterConfig), new[] { "Language" }];
         }
