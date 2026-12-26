@@ -36,7 +36,6 @@ namespace SiteRestrict
             _config = ConfigLoader.Load<SiteRestrictConfig>(ModuleDirectory, "SiteRestrictConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
             Msg.Preload();
-            SharedLibrary.NativeWarmup.Run(Logger, ModuleName);
 
             RegisterListener<Listeners.OnMapStart>(OnMapStart);
             RegisterEventHandler<EventRoundAnnounceWarmup>(OnRoundAnnounceWarmup);

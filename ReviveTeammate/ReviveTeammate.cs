@@ -41,7 +41,6 @@ namespace ReviveTeammate
             _config = ConfigLoader.Load<ReviveTeammateConfig>(ModuleDirectory, "ReviveTeammateConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
             Msg.Preload();
-            SharedLibrary.NativeWarmup.Run(Logger, ModuleName);
 
             RegisterEventHandler<EventPlayerDeath>(OnPlayerDeath);
             RegisterEventHandler<EventPlayerChat>(OnPlayerChat);

@@ -39,7 +39,6 @@ namespace GameStatistic
             _config = ConfigLoader.Load<GameStatisticConfig>(ModuleDirectory, "GameStatisticConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
             Msg.Preload();
-            SharedLibrary.NativeWarmup.Run(Logger, ModuleName);
             DeleteOldStatistics();
         }
 

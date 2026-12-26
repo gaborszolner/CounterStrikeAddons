@@ -29,7 +29,6 @@ namespace SpamFilter
             var config = ConfigLoader.Load<SpamFilterConfig>(ModuleDirectory, "SpamFilterConfig.json");
             SharedLibrary.Localizer.Initialize(config.Language);
             Msg.Preload();
-            SharedLibrary.NativeWarmup.Run(Logger, ModuleName);
 
             RegisterEventHandler<EventPlayerConnect>(OnPlayerConnect);
             RegisterEventHandler<EventPlayerDisconnect>(OnPlayerDisconnect, HookMode.Pre);

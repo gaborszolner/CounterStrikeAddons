@@ -30,7 +30,6 @@ namespace DamageReport
             _config = ConfigLoader.Load<DamageReportConfig>(ModuleDirectory, "DamageReportConfig.json");
             SharedLibrary.Localizer.Initialize(_config.Language);
             Msg.Preload();
-            SharedLibrary.NativeWarmup.Run(Logger, ModuleName);
 
             RegisterEventHandler<EventPlayerHurt>(OnPlayerHurt);
             RegisterEventHandler<EventPlayerDeath>(OnPlayerDeath);

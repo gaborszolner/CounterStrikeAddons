@@ -65,7 +65,6 @@ namespace RockTheVote
             LoadState();
             SharedLibrary.Localizer.Initialize(_config.Language);
             Msg.Preload();
-            SharedLibrary.NativeWarmup.Run(Logger, ModuleName);
             SortMapList();
 
             RegisterListener<Listeners.OnMapStart>(OnMapStart);
