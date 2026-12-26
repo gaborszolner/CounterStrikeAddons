@@ -10,7 +10,7 @@ namespace AdminMenu
         {
             ShowPlayerListMenu(adminPlayer, false, false, (CCSPlayerController targetPlayer) =>
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerRespawned", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerRespawned", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 targetPlayer.Respawn();
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
             }, filter, Msg.Get("MenuRespawn"), AdminLevels.Respawn);

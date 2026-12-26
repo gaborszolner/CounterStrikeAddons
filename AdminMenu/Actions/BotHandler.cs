@@ -12,17 +12,17 @@ namespace AdminMenu
 
             botMenu.AddMenuOption(Msg.Get("BotKickAll"), (controller, _) =>
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("AllBotsKicked", adminPlayer.PlayerName)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("AllBotsKicked", adminPlayer.PlayerName)}");
                 Server.ExecuteCommand("bot_kick all");
             });
             botMenu.AddMenuOption(Msg.Get("BotAddT"), (controller, _) =>
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("TerroristBotAdded", adminPlayer.PlayerName)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("TerroristBotAdded", adminPlayer.PlayerName)}");
                 Server.ExecuteCommand("bot_add_t");
             });
             botMenu.AddMenuOption(Msg.Get("BotAddCT"), (controller, _) =>
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("CTBotAdded", adminPlayer.PlayerName)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("CTBotAdded", adminPlayer.PlayerName)}");
                 Server.ExecuteCommand("bot_add_ct");
             });
 

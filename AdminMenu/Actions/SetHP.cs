@@ -37,7 +37,7 @@ namespace AdminMenu
                     Utilities.SetStateChanged(pawn, "CBaseEntity", "m_iHealth");
                 }
             }
-            Server.PrintToChatAll(Msg.Get("HPSetForAll", adminPlayer.PlayerName, hp));
+            SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("HPSetForAll", adminPlayer.PlayerName, hp));
             MenuManager.GetActiveMenu(adminPlayer)?.Close();
         }
 

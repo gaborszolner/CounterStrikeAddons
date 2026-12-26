@@ -87,7 +87,7 @@ namespace AdminMenu
                 };
                 _voteVoters.Clear();
 
-                Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}=== {Msg.Get("VoteNewVote")} ==={ChatColors.Default} {_activeVote.Title}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}=== {Msg.Get("VoteNewVote")} ==={ChatColors.Default} {_activeVote.Title}");
 
                 ShowVoteMenu(_activeVote);
 
@@ -190,19 +190,19 @@ namespace AdminMenu
                     MenuManager.GetActiveMenu(human)?.Close();
                 }
 
-                Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}=== {Msg.Get("VoteResults", _activeVote.Title)} ==={ChatColors.Default}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}=== {Msg.Get("VoteResults", _activeVote.Title)} ==={ChatColors.Default}");
                 foreach (var option in _activeVote.Options)
                 {
-                    Server.PrintToChatAll(Msg.Get("VoteOptionResult", option, voteResults[option]));
+                    SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("VoteOptionResult", option, voteResults[option]));
                 }
 
                 if (winners.Count > 1)
                 {
-                    Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Yellow}{Msg.Get("VoteTie", string.Join(", ", winners))}{ChatColors.Default}");
+                    SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {ChatColors.Yellow}{Msg.Get("VoteTie", string.Join(", ", winners))}{ChatColors.Default}");
                 }
                 else if (winners.Count > 0)
                 {
-                    Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("VoteWinner", winners[0])}{ChatColors.Default}");
+                    SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("VoteWinner", winners[0])}{ChatColors.Default}");
                 }
 
                 if (!string.IsNullOrEmpty(_activeVote.InitiatorSteamID2))

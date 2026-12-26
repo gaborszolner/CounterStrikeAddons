@@ -78,7 +78,7 @@ namespace AdminMenu
 
             Utils.WriteToFile(_weaponRestrictEntry, _weaponRestrictFilePath);
 
-            Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("WeaponUnrestricted", weapon, unrestrictMapName, adminPlayer.PlayerName)}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("WeaponUnrestricted", weapon, unrestrictMapName, adminPlayer.PlayerName)}");
             MenuManager.GetActiveMenu(adminPlayer)?.Close();
         }
 
@@ -112,7 +112,7 @@ namespace AdminMenu
 
             Utils.WriteToFile(_weaponRestrictEntry, _weaponRestrictFilePath);
 
-            Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("WeaponRestricted", weapon.Replace("weapon_", ""), restrictMapName, adminPlayer.PlayerName)}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("WeaponRestricted", weapon.Replace("weapon_", ""), restrictMapName, adminPlayer.PlayerName)}");
             MenuManager.GetActiveMenu(adminPlayer)?.Close();
         }
 
@@ -121,7 +121,7 @@ namespace AdminMenu
             return (controller, option) =>
             {
                 string weaponList = GetRestrictedWeapons(mapName);
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("RestrictedWeaponsOnMap", mapName, weaponList.Replace("weapon_", ""))}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("RestrictedWeaponsOnMap", mapName, weaponList.Replace("weapon_", ""))}");
             };
         }
 

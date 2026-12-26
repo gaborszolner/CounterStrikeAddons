@@ -170,7 +170,7 @@ namespace QuickDefuse
 
         private HookResult OnBombPlantedCommand(EventBombPlanted @event, GameEventInfo info)
         {
-            Server.PrintToChatAll(Msg.Get("BombDefusable"));
+            SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("BombDefusable"));
             return HookResult.Continue;
         }
 
@@ -321,7 +321,7 @@ namespace QuickDefuse
             {
                 Server.NextFrame(() =>
                 {
-                    Server.PrintToChatAll($"{player.PlayerName}: " + 
+                    SharedLibrary.ChatHelper.PrintToChatAll($"{player.PlayerName}: " + 
                         Msg.Get("BombDefusedSuccess", $"{GetChatColor(_rightWire)}{GetWireName(_rightWire)}{ChatColors.Default}"));
                     _plantedBomb.DefuseCountDown = 0;
                     _plantedBomb.BombDefused = true;
@@ -329,7 +329,7 @@ namespace QuickDefuse
             }
             else
             {
-                Server.PrintToChatAll($"{player.PlayerName}: " + 
+                SharedLibrary.ChatHelper.PrintToChatAll($"{player.PlayerName}: " + 
                     Msg.Get("BombDefusedFailed",
                     $"{GetChatColor(_triedWire)}{GetWireName(_triedWire)}{ChatColors.Default}",
                     $"{GetChatColor(_rightWire)}{GetWireName(_rightWire)}{ChatColors.Default}"));

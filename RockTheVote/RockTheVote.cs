@@ -304,7 +304,7 @@ namespace RockTheVote
                 return;
             }
 
-            Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("RtvPlayerVoted", player.PlayerName, _rtvPlayers.Count, required)}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("RtvPlayerVoted", player.PlayerName, _rtvPlayers.Count, required)}");
             CheckRtvThreshold();
         }
 
@@ -322,12 +322,12 @@ namespace RockTheVote
             // The next map is already decided (e.g. by !setnextmap), so there is nothing to vote on
             if (_nextMap is not null)
             {
-                Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("RtvSuccessNextMapSet", _nextMap)}{ChatColors.Default}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("RtvSuccessNextMapSet", _nextMap)}{ChatColors.Default}");
                 ScheduleMapChange(_nextMap, MapChangeDelaySeconds);
                 return;
             }
 
-            Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("RtvSuccess")}{ChatColors.Default}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("RtvSuccess")}{ChatColors.Default}");
             StartMapVote(isRtvVote: true, _config.ChangeMapImmediatelyAfterRtv);
         }
 
@@ -407,7 +407,7 @@ namespace RockTheVote
             }
 
             _nominatedMaps[player.SteamID] = map;
-            Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerNominated", player.PlayerName, map)}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerNominated", player.PlayerName, map)}");
         }
 
         public static bool CanAddNomination(IReadOnlyDictionary<ulong, string> nominations, ulong steamId, string map, int maxNominations)
@@ -438,11 +438,11 @@ namespace RockTheVote
         private void ShowNextMap()
         {
             if (_nextMap is not null)
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("NextMapIs", _nextMap)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("NextMapIs", _nextMap)}");
             else if (_voteInProgress)
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("VoteInProgress")}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("VoteInProgress")}");
             else
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("NextMapNotDecided")}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("NextMapNotDecided")}");
         }
 
         private void SetNextMap(CCSPlayerController player, string mapFilter)
@@ -480,7 +480,7 @@ namespace RockTheVote
                 return;
 
             _nextMap = map;
-            Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("NextMapSetByAdmin", player.PlayerName, map)}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("NextMapSetByAdmin", player.PlayerName, map)}");
         }
 
         #endregion
@@ -495,7 +495,7 @@ namespace RockTheVote
             var options = BuildVoteOptions();
             if (options.Count == 0)
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("NoMapsAvailable")}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("NoMapsAvailable")}");
                 return;
             }
 
@@ -521,7 +521,7 @@ namespace RockTheVote
             }
 
             int seconds = Math.Max(5, _config.VotingSecondLimit);
-            Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("VoteStarted", seconds)}{ChatColors.Default}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("VoteStarted", seconds)}{ChatColors.Default}");
 
             foreach (var player in PlayerHelper.GetAllPlayers())
             {
@@ -744,7 +744,7 @@ namespace RockTheVote
         private void SetVoteWinner(string map)
         {
             _nextMap = map;
-            Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("NextMapChosen", map)}{ChatColors.Default}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {ChatColors.Green}{Msg.Get("NextMapChosen", map)}{ChatColors.Default}");
 
             if (_changeMapAfterVote)
             {
@@ -761,7 +761,7 @@ namespace RockTheVote
             if (_nextMap is null || _mapChangeScheduled)
                 return HookResult.Continue;
 
-            Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("NextMapIs", _nextMap)}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("NextMapIs", _nextMap)}");
             float restartDelay = GetConVarValue("mp_match_restart_delay", 10);
             ScheduleMapChange(_nextMap, Math.Clamp(restartDelay - 4.0f, 1.0f, 30.0f));
             return HookResult.Continue;
@@ -770,7 +770,7 @@ namespace RockTheVote
         private void ScheduleMapChange(string map, float delaySeconds)
         {
             _mapChangeScheduled = true;
-            Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("ChangingMap", map, (int)Math.Ceiling(delaySeconds))}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("ChangingMap", map, (int)Math.Ceiling(delaySeconds))}");
             AddTimer(delaySeconds, () => ChangeMap(map), TimerFlags.STOP_ON_MAPCHANGE);
         }
 

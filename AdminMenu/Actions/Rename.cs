@@ -63,7 +63,7 @@ namespace AdminMenu
                     if (target != null && target.IsValid)
                     {
                         target.PlayerName = newName;
-                        Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerRenamed", pendingRename.OldName, newName, pendingRename.AdminName)}");
+                        SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerRenamed", pendingRename.OldName, newName, pendingRename.AdminName)}");
                         Logger?.LogInformation($"{PluginPrefix} Player renamed: {pendingRename.OldName} to {newName} by {pendingRename.AdminName} (SteamID2: {pendingRename.TargetSteamId2})");
                     }
                     else

@@ -54,7 +54,7 @@ namespace SpamFilter
             playerNameChanges.RemoveAll(kv => (now - kv.Value).TotalSeconds > spammerNameChangeTimeWindow);
 
             var recentChangesForPlayer = playerNameChanges.Count(kv => kv.Key == playerId);
-            Server.PrintToChatAll(Msg.Get("NameChangeWarning", player?.PlayerName ?? string.Empty, playerId, recentChangesForPlayer, spammerNameChangeTimeWindow));
+            SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("NameChangeWarning", player?.PlayerName ?? string.Empty, playerId, recentChangesForPlayer, spammerNameChangeTimeWindow));
 
             if (recentChangesForPlayer > spammerNameChangeLimit)
             {

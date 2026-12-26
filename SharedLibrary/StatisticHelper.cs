@@ -133,7 +133,7 @@ namespace SharedLibrary
                 double ctWinPercentage = (double)ctWin / fullRoundCount * 100;
                 if (CacheLastPlayedActualMap.Year == DateTime.MinValue.Year)
                 {
-                    Server.PrintToChatAll(Msg.Get("MapStatsNeverPlayed",
+                    SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("MapStatsNeverPlayed",
                         (object)ChatColors.Red, $"{tWinPercentage:F2}",
                         (object)ChatColors.Blue, $"{ctWinPercentage:F2}",
                         (object)ChatColors.Green));
@@ -142,7 +142,7 @@ namespace SharedLibrary
                 {
                     TimeSpan difference = Utils.GetServerTime() - CacheLastPlayedActualMap;
                     var daysPassed = difference.TotalDays;
-                    Server.PrintToChatAll(Msg.Get("MapStatsLastPlayed",
+                    SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("MapStatsLastPlayed",
                         (object)ChatColors.Red, $"{tWinPercentage:F2}",
                         (object)ChatColors.Blue, $"{ctWinPercentage:F2}",
                         (object)ChatColors.Green, $"{daysPassed:F1}"));
@@ -174,7 +174,7 @@ namespace SharedLibrary
                         : $"{ChatColors.Red} {Msg.Get("TStronger", $"{percentDiff:F1}")}";
             }
 
-            Server.PrintToChatAll($"{ChatColors.Green} {Msg.Get("TeamScores", comparisonText)}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{ChatColors.Green} {Msg.Get("TeamScores", comparisonText)}");
         }
 
         public static DateTime CacheLastPlayedActualMap { get; set; } = DateTime.MinValue;

@@ -144,7 +144,7 @@ namespace SiteRestrict
 
             _isRestricted = true;
 
-            Server.PrintToChatAll(Msg.Get("SiteAllowed", _allowedSiteName));
+            SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("SiteAllowed", _allowedSiteName));
             _messageTimer = AddTimer(1.0f, () =>
             {
                 if (!_isRestricted)

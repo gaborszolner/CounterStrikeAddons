@@ -77,7 +77,7 @@ namespace GameStatistic
             }
             else if (@event?.Text.Trim().ToLower() is "!help")
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("HelpCommands")}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("HelpCommands")}");
             }
             else if (@event?.Text.Trim().ToLower() is "!reload")
             {
@@ -272,7 +272,7 @@ namespace GameStatistic
                     }
                 }
 
-                Server.PrintToChatAll($"{PluginPrefix} {topList}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {topList}");
 
                 for (int i = 0; i < storedStats.Count - 1; i++)
                 {

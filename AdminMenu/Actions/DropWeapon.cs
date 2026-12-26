@@ -12,7 +12,7 @@ namespace AdminMenu
             {
                 string? weaponName = targetPlayer.Pawn.Value?.WeaponServices?.ActiveWeapon?.Value?.DesignerName;
                 targetPlayer.DropActiveWeapon();
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerDroppedWeapon", targetPlayer.PlayerName, weaponName)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerDroppedWeapon", targetPlayer.PlayerName, weaponName)}");
             }, filter, Msg.Get("MenuDropWeapon"), AdminLevels.DropWeapon);
         }
     }

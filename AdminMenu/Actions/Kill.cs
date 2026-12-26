@@ -10,7 +10,7 @@ namespace AdminMenu
         {
             ShowPlayerListMenu(adminPlayer, true, true, (CCSPlayerController targetPlayer) =>
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerKilled", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerKilled", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 targetPlayer.CommitSuicide(true, true);
                 MenuManager.GetActiveMenu(adminPlayer)?.Close();
             }, filter, Msg.Get("MenuKill"), AdminLevels.Kill);

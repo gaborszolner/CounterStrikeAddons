@@ -74,7 +74,7 @@ namespace AdminMenu
                 Utils.WriteToFile(bannedList, _bannedFilePath);
 
                 player.Disconnect(NetworkDisconnectionReason.NETWORK_DISCONNECT_KICKBANADDED);
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerBanned", player.PlayerName, adminPlayer.PlayerName, banTime)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerBanned", player.PlayerName, adminPlayer.PlayerName, banTime)}");
                 Logger?.LogInformation($"{PluginPrefix} {player.PlayerName} has been banned by {adminPlayer.PlayerName} until {banTime}.");
             }
             catch (Exception ex)
@@ -140,7 +140,7 @@ namespace AdminMenu
                     _bannedEntry = LoadBannedEntries();
                 }
 
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerUnbanned", name, adminPlayer.PlayerName)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerUnbanned", name, adminPlayer.PlayerName)}");
                 Logger?.LogInformation($"{PluginPrefix} {name} ({steamId}) has been unbanned by {adminPlayer.PlayerName}.");
             }
             catch (Exception ex)

@@ -29,7 +29,7 @@ namespace AdminMenu
                     }
                 });
             }
-            Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("MapChangeInitiated", player.PlayerName)}");
+            SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("MapChangeInitiated", player.PlayerName)}");
             MenuManager.OpenCenterHtmlMenu(this, player, mapMenu);
         }
 

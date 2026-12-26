@@ -25,7 +25,7 @@ namespace AdminMenu
                 {
                     targetPlayer.SwitchTeam(CsTeam.Terrorist);
                     CheckRoundEndNeeded();
-                    Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedTerrorist", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
+                    SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedTerrorist", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 });
 
             if (adminLevel > 2)
@@ -35,7 +35,7 @@ namespace AdminMenu
                 {
                     targetPlayer.SwitchTeam(CsTeam.Terrorist); targetPlayer.Respawn();
                     CheckRoundEndNeeded();
-                    Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedTerroristRespawn", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
+                    SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedTerroristRespawn", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 });
             }
 
@@ -44,7 +44,7 @@ namespace AdminMenu
                 {
                     targetPlayer.SwitchTeam(CsTeam.CounterTerrorist);
                     CheckRoundEndNeeded();
-                    Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedCT", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
+                    SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedCT", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 });
 
             if (adminLevel > 2)
@@ -54,7 +54,7 @@ namespace AdminMenu
                 {
                     targetPlayer.SwitchTeam(CsTeam.CounterTerrorist); targetPlayer.Respawn();
                     CheckRoundEndNeeded();
-                    Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedCTRespawn", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
+                    SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedCTRespawn", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 });
             }
 
@@ -64,7 +64,7 @@ namespace AdminMenu
                     targetPlayer.CommitSuicide(true,true);
                     targetPlayer.ChangeTeam(CsTeam.Spectator);
                     CheckRoundEndNeeded();
-                    Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedSpectator", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
+                    SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerAssignedSpectator", targetPlayer.PlayerName, adminPlayer.PlayerName)}");
                 });
 
             teamsMenu.PostSelectAction = PostSelectAction.Close;

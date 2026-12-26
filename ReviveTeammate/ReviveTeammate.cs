@@ -286,7 +286,7 @@ namespace ReviveTeammate
             });
 
             reviverPlayer.PrintToCenter(Msg.Get("ReviveSuccessful"));
-            Server.PrintToChatAll(Msg.Get("PlayerRevived", reviverPlayer.PlayerName, targetPlayer.PlayerName, _config.ReviveHP));
+            SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("PlayerRevived", reviverPlayer.PlayerName, targetPlayer.PlayerName, _config.ReviveHP));
         }
 
         private void AddReviver(ulong reviverSteamId, ulong targetSteamId)

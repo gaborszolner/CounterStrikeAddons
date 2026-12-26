@@ -155,7 +155,7 @@ namespace AdminMenu
                 _config.AutoTeamShuffleOnRoundStart &&
                 _config.AutoTeamShuffleMinDifferentPercentage <= currentDifferentPercentage)
             {
-                Server.PrintToChatAll($"{PluginPrefix} {ChatColors.Yellow}{Msg.Get("AutoShuffleCurrentDiff")} {ChatColors.Red}{currentDifferentPercentage:F2}%{ChatColors.Yellow}, {Msg.Get("AutoShuffleActivated")}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {ChatColors.Yellow}{Msg.Get("AutoShuffleCurrentDiff")} {ChatColors.Red}{currentDifferentPercentage:F2}%{ChatColors.Yellow}, {Msg.Get("AutoShuffleActivated")}");
                 TeamShuffleAction(null, null);
                 StatisticHelper.PrintTeamStat(StatisticHelper.LoadMonthsStats(_statDirectory, _config.DateRangeForStatisticsInMonth));
             }
@@ -200,7 +200,7 @@ namespace AdminMenu
 
             if (IsBanned(player, out string oldName))
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerBannedFromServer", player.PlayerName, oldName)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerBannedFromServer", player.PlayerName, oldName)}");
                 player.Disconnect(NetworkDisconnectionReason.NETWORK_DISCONNECT_KICKBANADDED);
             }
             else
@@ -230,7 +230,7 @@ namespace AdminMenu
             }
 
             Logger?.LogInformation($"{PluginPrefix} Player connect: {player.PlayerName} - SteamID2: {player.AuthorizedSteamID?.SteamId2} - AdminLevel: {adminLevel}");
-            Server.PrintToChatAll(welcomeMessage);
+            SharedLibrary.ChatHelper.PrintToChatAll(welcomeMessage);
             player.PrintToChat($"{PluginPrefix} {Msg.Get("TypeHelpHint")}");
         }
 
@@ -248,7 +248,7 @@ namespace AdminMenu
 
             if (attempts >= 5)
             {
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerNoSteam", player.PlayerName)}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("PlayerNoSteam", player.PlayerName)}");
                 player.Disconnect(NetworkDisconnectionReason.NETWORK_DISCONNECT_KICKED_NOSTEAMLOGIN);
                 return;
             }
@@ -298,13 +298,13 @@ namespace AdminMenu
             }
             else if (@event?.Text.Trim().ToLower() is "!thetime")
             {
-                Server.PrintToChatAll($"{Utils.GetServerTime()}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{Utils.GetServerTime()}");
             }
             else if (@event?.Text.Trim().ToLower() is "!weapons")
             {
                 string mapName = Server.MapName.Trim() ?? string.Empty;
                 string weaponList = GetRestrictedWeapons(mapName);
-                Server.PrintToChatAll($"{PluginPrefix} {Msg.Get("RestrictedWeaponsOnMap", mapName, weaponList.Replace("weapon_", ""))}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{PluginPrefix} {Msg.Get("RestrictedWeaponsOnMap", mapName, weaponList.Replace("weapon_", ""))}");
             }
             else if (@event?.Text.Trim().ToLower() is "!status")
             {
@@ -461,7 +461,7 @@ namespace AdminMenu
 
             if (adminCount > 0)
             {
-                Server.PrintToChatAll($"{adminCount} {adminList}");
+                SharedLibrary.ChatHelper.PrintToChatAll($"{adminCount} {adminList}");
             }
         }
 

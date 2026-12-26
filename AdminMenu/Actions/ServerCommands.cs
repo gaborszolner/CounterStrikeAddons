@@ -188,7 +188,7 @@ namespace AdminMenu
                 Utilities.SetStateChanged(player, "CCSPlayerController", "m_pInGameMoneyServices");
             }
 
-            Server.PrintToChatAll(Msg.Get("MoneySetForAll", adminPlayer.PlayerName, money));
+            SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("MoneySetForAll", adminPlayer.PlayerName, money));
         }
 
         private static void SetRoundTime(CCSPlayerController adminPlayer, float minutes)
@@ -197,13 +197,13 @@ namespace AdminMenu
             Server.ExecuteCommand($"mp_roundtime {value}");
             Server.ExecuteCommand($"mp_roundtime_defuse {value}");
             Server.ExecuteCommand($"mp_roundtime_hostage {value}");
-            Server.PrintToChatAll(Msg.Get("RoundTimeSet", adminPlayer.PlayerName, value));
+            SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("RoundTimeSet", adminPlayer.PlayerName, value));
         }
 
         private static void SetBuyTime(CCSPlayerController adminPlayer, int seconds)
         {
             Server.ExecuteCommand($"mp_buytime {seconds}");
-            Server.PrintToChatAll(Msg.Get("BuyTimeSet", adminPlayer.PlayerName, seconds));
+            SharedLibrary.ChatHelper.PrintToChatAll(Msg.Get("BuyTimeSet", adminPlayer.PlayerName, seconds));
         }
     }
 }
