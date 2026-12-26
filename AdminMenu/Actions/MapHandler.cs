@@ -124,9 +124,9 @@ namespace AdminMenu
                 var (totalBytes, missing) = WorkshopFiles.GetMapListSize(workshopIds, sizes);
 
                 adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesTotalSize", WorkshopFiles.FormatSize(totalBytes, SharedLibrary.Localizer.CurrentCulture))}");
-                if (missing > 0)
+                if (missing.Count > 0)
                 {
-                    adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesSizeMissing", missing)}");
+                    adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesSizeMissing", missing.Count, string.Join(", ", missing))}");
                 }
             }
             catch (Exception ex)

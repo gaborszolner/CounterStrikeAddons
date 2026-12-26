@@ -170,7 +170,7 @@
   <data name="CleanMapFilesDeletedMap" xml:space="preserve"><value>Eliminado: {0} (ID: {1})</value></data>
   <data name="CleanMapFilesStaleAcf" xml:space="preserve"><value>Se eliminaron {0} entradas del workshop sin archivos de mapa de appworkshop_730.acf.</value></data>
   <data name="CleanMapFilesTotalSize" xml:space="preserve"><value>Los mapas de la lista ocupan {0} en total.</value></data>
-  <data name="CleanMapFilesSizeMissing" xml:space="preserve"><value>{0} mapa(s) aún no descargado(s); su tamaño no está incluido.</value></data>
+  <data name="CleanMapFilesSizeMissing" xml:space="preserve"><value>{0} mapa(s) aún no descargado(s); su tamaño no está incluido ({1}).</value></data>
   <data name="PlayerNoSteam" xml:space="preserve">
     <value>El jugador no tiene sesión de Steam: {0}</value>
   </data>

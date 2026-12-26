@@ -170,7 +170,7 @@
   <data name="CleanMapFilesDeletedMap" xml:space="preserve"><value>已删除：{0}（ID：{1}）</value></data>
   <data name="CleanMapFilesStaleAcf" xml:space="preserve"><value>已从 appworkshop_730.acf 中删除 {0} 个没有地图文件的创意工坊条目。</value></data>
   <data name="CleanMapFilesTotalSize" xml:space="preserve"><value>地图列表中的地图共占用 {0}。</value></data>
-  <data name="CleanMapFilesSizeMissing" xml:space="preserve"><value>{0} 个地图尚未下载，其大小未计入。</value></data>
+  <data name="CleanMapFilesSizeMissing" xml:space="preserve"><value>{0} 个地图尚未下载，其大小未计入（{1}）。</value></data>
   <data name="PlayerNoSteam" xml:space="preserve">
     <value>玩家没有 Steam 登录：{0}</value>
   </data>

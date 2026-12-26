@@ -123,16 +123,16 @@ namespace AdminMenu
             return sizes;
         }
 
-        public static (long TotalBytes, int MissingCount) GetMapListSize(IEnumerable<string> workshopIds, IReadOnlyDictionary<string, long> installedSizes)
+        public static (long TotalBytes, List<string> MissingIds) GetMapListSize(IEnumerable<string> workshopIds, IReadOnlyDictionary<string, long> installedSizes)
         {
             long total = 0;
-            int missing = 0;
+            var missing = new List<string>();
             foreach (var id in workshopIds.Distinct())
             {
                 if (installedSizes.TryGetValue(id, out var bytes))
                     total += bytes;
                 else
-                    missing++;
+                    missing.Add(id);
             }
             return (total, missing);
         }

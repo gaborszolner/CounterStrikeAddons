@@ -199,10 +199,10 @@ namespace _unitTests.AdminMenu
         {
             var sizes = new Dictionary<string, long> { ["1"] = 100, ["2"] = 250, ["3"] = 1000 };
 
-            var (total, missing) = WorkshopFiles.GetMapListSize(["1", "2", "2", "99"], sizes);
+            var (total, missing) = WorkshopFiles.GetMapListSize(["1", "2", "2", "99", "98"], sizes);
 
             Assert.AreEqual(350, total);
-            Assert.AreEqual(1, missing);
+            CollectionAssert.AreEqual(new[] { "99", "98" }, missing);
         }
 
         [TestMethod]

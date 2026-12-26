@@ -510,7 +510,7 @@
     <value>A pályalistában szereplő pályák összesen {0} helyet foglalnak.</value>
   </data>
   <data name="CleanMapFilesSizeMissing" xml:space="preserve">
-    <value>{0} pálya még nincs letöltve, ezek mérete nincs benne az összegben.</value>
+    <value>{0} pálya még nincs letöltve, ezek mérete nincs benne az összegben ({1}).</value>
   </data>
   <data name="PlayerNoSteam" xml:space="preserve">
     <value>A játékosnak nincs Steam-bejelentkezése: {0}</value>

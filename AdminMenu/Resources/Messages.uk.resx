@@ -170,7 +170,7 @@
   <data name="CleanMapFilesDeletedMap" xml:space="preserve"><value>Видалено: {0} (ID: {1})</value></data>
   <data name="CleanMapFilesStaleAcf" xml:space="preserve"><value>З appworkshop_730.acf видалено записів майстерні без файлів карти: {0}.</value></data>
   <data name="CleanMapFilesTotalSize" xml:space="preserve"><value>Карти зі списку займають загалом {0}.</value></data>
-  <data name="CleanMapFilesSizeMissing" xml:space="preserve"><value>Карт ще не завантажено: {0}, їхній розмір не враховано.</value></data>
+  <data name="CleanMapFilesSizeMissing" xml:space="preserve"><value>Карт ще не завантажено: {0}, їхній розмір не враховано ({1}).</value></data>
   <data name="PlayerNoSteam" xml:space="preserve">
     <value>Гравець не має входу в Steam: {0}</value>
   </data>
