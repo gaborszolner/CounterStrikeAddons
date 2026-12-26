@@ -55,6 +55,9 @@
     <None Update="Resources\playerStatistic202602.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="RockTheVote\TestResources\appworkshop_730.acf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

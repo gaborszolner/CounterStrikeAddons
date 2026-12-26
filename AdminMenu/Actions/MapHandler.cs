@@ -46,6 +46,9 @@ namespace AdminMenu
 
         private void ShowCleanMapFilesConfirmMenu(CCSPlayerController adminPlayer)
         {
+            // Acf entries without map files crash the server, and removing them deletes nothing on disk
+            int staleCount = RemoveStaleAcfEntries(adminPlayer);
+
             var orphans = GetOrphanWorkshopFolders();
             if (orphans is null)
             {
@@ -54,7 +57,10 @@ namespace AdminMenu
             }
             if (orphans.Count == 0)
             {
-                adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesNothing")}");
+                if (staleCount == 0)
+                {
+                    adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesNothing")}");
+                }
                 return;
             }
 
@@ -84,8 +90,7 @@ namespace AdminMenu
                 try
                 {
                     var mapName = GetWorkshopMapName(folder);
-                    Directory.Delete(folder, true);
-                    RemoveWorkshopItemFromAcf(id);
+                    WorkshopFiles.DeleteWorkshopMap(_workshopContentDirectory, _workshopAcfFilePath, id);
                     deletedMaps.Add((mapName, id));
                     Logger?.LogInformation($"{PluginPrefix} Orphan workshop map deleted: {mapName} ({id}) from {folder} by {adminPlayer.PlayerName}");
                 }
@@ -99,6 +104,25 @@ namespace AdminMenu
             foreach (var (name, id) in deletedMaps)
             {
                 adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesDeletedMap", name, id)}");
+            }
+        }
+
+        private int RemoveStaleAcfEntries(CCSPlayerController adminPlayer)
+        {
+            try
+            {
+                var removed = WorkshopFiles.RemoveStaleAcfEntries(_workshopContentDirectory, _workshopAcfFilePath);
+                if (removed.Count > 0)
+                {
+                    Logger?.LogInformation($"{PluginPrefix} Removed acf entries without map files: {string.Join(", ", removed)} by {adminPlayer.PlayerName}");
+                    adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesStaleAcf", removed.Count)}");
+                }
+                return removed.Count;
+            }
+            catch (Exception ex)
+            {
+                Logger?.LogError($"{PluginPrefix} Error removing acf entries without map files from '{_workshopAcfFilePath}': {ex.Message}");
+                return 0;
             }
         }
 
@@ -169,17 +193,11 @@ namespace AdminMenu
             {
                 if (!string.IsNullOrEmpty(workshopId) && workshopId.All(char.IsDigit))
                 {
-                    var mapFolder = Path.Combine(_workshopContentDirectory, workshopId);
-                    if (Directory.Exists(mapFolder))
+                    // The acf entry is removed first, so a failed folder deletion cannot leave an entry without files
+                    if (!WorkshopFiles.DeleteWorkshopMap(_workshopContentDirectory, _workshopAcfFilePath, workshopId))
                     {
-                        Directory.Delete(mapFolder, true);
+                        Logger?.LogWarning($"{PluginPrefix} Workshop folder not found for map {mapName}: {Path.Combine(_workshopContentDirectory, workshopId)}");
                     }
-                    else
-                    {
-                        Logger?.LogWarning($"{PluginPrefix} Workshop folder not found for map {mapName}: {mapFolder}");
-                    }
-
-                    RemoveWorkshopItemFromAcf(workshopId);
                 }
 
                 RemoveMapFromList(mapName);
@@ -206,79 +224,6 @@ namespace AdminMenu
                                !line.Split(':')[0].Trim().Equals(mapName, StringComparison.OrdinalIgnoreCase))
                 .ToList();
             File.WriteAllLines(_mapListFilePath, lines);
-        }
-
-        private void RemoveWorkshopItemFromAcf(string workshopId)
-        {
-            if (!File.Exists(_workshopAcfFilePath))
-            {
-                Logger?.LogWarning($"{PluginPrefix} Workshop acf file not found: {_workshopAcfFilePath}");
-                return;
-            }
-
-            var content = File.ReadAllText(_workshopAcfFilePath);
-            var updated = RemoveAcfBlock(content, workshopId);
-            if (updated != content)
-            {
-                File.WriteAllText(_workshopAcfFilePath, updated);
-            }
-        }
-
-        // Removes every `"key" { ... }` block (in any section) from a Valve KeyValues text.
-        private static string RemoveAcfBlock(string content, string key)
-        {
-            var token = $"\"{key}\"";
-            var searchFrom = 0;
-            while (true)
-            {
-                var keyIndex = content.IndexOf(token, searchFrom, StringComparison.Ordinal);
-                if (keyIndex < 0)
-                {
-                    return content;
-                }
-
-                var braceIndex = keyIndex + token.Length;
-                while (braceIndex < content.Length && char.IsWhiteSpace(content[braceIndex]))
-                {
-                    braceIndex++;
-                }
-
-                // Skip occurrences that are values (e.g. "appid" "730") rather than block keys.
-                if (braceIndex >= content.Length || content[braceIndex] != '{')
-                {
-                    searchFrom = keyIndex + token.Length;
-                    continue;
-                }
-
-                var depth = 0;
-                var endIndex = -1;
-                for (var i = braceIndex; i < content.Length; i++)
-                {
-                    if (content[i] == '{') depth++;
-                    else if (content[i] == '}' && --depth == 0)
-                    {
-                        endIndex = i;
-                        break;
-                    }
-                }
-
-                if (endIndex < 0)
-                {
-                    return content;
-                }
-
-                // Also remove the indentation and line break preceding the key.
-                var startIndex = keyIndex;
-                while (startIndex > 0 && (content[startIndex - 1] == '\t' || content[startIndex - 1] == ' '))
-                {
-                    startIndex--;
-                }
-                if (startIndex > 0 && content[startIndex - 1] == '\n') startIndex--;
-                if (startIndex > 0 && content[startIndex - 1] == '\r') startIndex--;
-
-                content = content.Remove(startIndex, endIndex + 1 - startIndex);
-                searchFrom = startIndex;
-            }
         }
 
         private void StartAddMap(CCSPlayerController adminPlayer)
@@ -395,24 +340,8 @@ namespace AdminMenu
             try
             {
                 var line = workshopId is null ? mapName : $"{mapName}:{workshopId}";
-
-                var directory = Path.GetDirectoryName(_mapListFilePath);
-                if (!string.IsNullOrEmpty(directory))
-                {
-                    Directory.CreateDirectory(directory);
-                }
-
-                var prefix = string.Empty;
-                if (File.Exists(_mapListFilePath))
-                {
-                    var existing = File.ReadAllText(_mapListFilePath);
-                    if (existing.Length > 0 && !existing.EndsWith('\n'))
-                    {
-                        prefix = Environment.NewLine;
-                    }
-                }
-
-                File.AppendAllText(_mapListFilePath, prefix + line + Environment.NewLine);
+                // Only the map list is written; the server adds the acf entry itself after downloading the map
+                WorkshopFiles.AppendMapToList(_mapListFilePath, mapName, workshopId);
 
                 adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("AddMapSuccess", line)}");
                 Logger?.LogInformation($"{PluginPrefix} Map added to map list: {line} by {adminPlayer.PlayerName}");

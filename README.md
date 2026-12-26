@@ -125,9 +125,9 @@ It is **strongly recommended** to use the [MenuHotKey](#menuhotkey) plugin along
 The **Map handler** menu item in `!admin` (admin level 3) manages the RockTheVote `maplist.txt` and the downloaded workshop map files. It is only shown when `maplist.txt` exists.
 
 **Options:**
-- **Add map** — type the map name in chat, then its workshop ID (or `-` for a built-in map without an ID). The entry is appended to `maplist.txt` as `name:workshopId`. Map names cannot contain spaces or `:`, and duplicates are rejected. You have 60 seconds for each step; type `!cancel` to abort.
-- **Delete map** — pick a map from the list and confirm. The map is removed from `maplist.txt`, and its workshop folder (`...\csgo\workshop\content\730\<id>`) and its entry in `appworkshop_730.acf` are deleted. The currently running map cannot be deleted.
-- **Clean map files** — after confirmation, deletes every workshop map folder whose ID is not in `maplist.txt` (and its entry in `appworkshop_730.acf`). The folder of the currently running map is always kept. The deleted maps are listed in chat.
+- **Add map** — type the map name in chat, then its workshop ID (or `-` for a built-in map without an ID). The entry is appended to `maplist.txt` as `name:workshopId`; `appworkshop_730.acf` is not changed, the server adds the entry itself after downloading the map. Map names cannot contain spaces or `:`, and duplicates are rejected. You have 60 seconds for each step; type `!cancel` to abort.
+- **Delete map** — pick a map from the list and confirm. The map is removed from `maplist.txt`, its entries in `appworkshop_730.acf` are removed first, then its workshop folder (`...\csgo\workshop\content\730\<id>`) is deleted. This order matters: an acf entry whose map files are missing crashes the server. The currently running map cannot be deleted.
+- **Clean map files** — first removes every `appworkshop_730.acf` entry whose workshop folder no longer exists. Then, after confirmation, deletes every workshop map folder whose ID is not in `maplist.txt` (and its acf entry). The folder of the currently running map is always kept. The deleted maps are listed in chat.
 
 ## Installation
 
