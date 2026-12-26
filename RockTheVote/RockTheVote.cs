@@ -70,6 +70,7 @@ namespace RockTheVote
             RegisterListener<Listeners.OnMapStart>(OnMapStart);
             RegisterEventHandler<EventPlayerChat>(OnPlayerChat);
             RegisterEventHandler<EventRoundStart>(OnRoundStart);
+            RegisterEventHandler<EventPlayerConnectFull>(OnPlayerConnectFull);
             RegisterEventHandler<EventRoundAnnounceWarmup>(OnRoundAnnounceWarmup);
             RegisterEventHandler<EventWarmupEnd>(OnWarmupEnd);
             RegisterEventHandler<EventPlayerDisconnect>(OnPlayerDisconnect);
@@ -168,8 +169,8 @@ namespace RockTheVote
             }
         }
 
-        // A map only counts as played once a real (non-warmup) round starts on it, so maps that were loaded briefly
-        // (e.g. an empty server waking up or a startup map switch) do not block nominations
+        // A map counts as played once a real player is on it (even alone or in warmup), so maps that were only loaded
+        // briefly on an empty server (e.g. waking up from hibernation or a startup map switch) do not block nominations
         private void MarkCurrentMapPlayed()
         {
             if (_currentMapMarkedPlayed || _currentMap is null)
@@ -800,7 +801,7 @@ namespace RockTheVote
         {
             // Wait for GameStatistic to update the current map's lastPlayed value in this round start
             Server.NextFrame(SortMapList);
-            if (!IsWarmupNow())
+            if (PlayerHelper.GetAllPlayers().Any())
                 MarkCurrentMapPlayed();
 
             if (_isWarmup || !_config.EnableEndOfMapVote || _endOfMapVoteStarted || _voteInProgress || _nextMap is not null)
@@ -815,9 +816,13 @@ namespace RockTheVote
             return HookResult.Continue;
         }
 
-        // The warmup events are not fired reliably right after a server start, so prefer the game rules
-        private static bool IsWarmupNow()
-            => Utilities.FindAllEntitiesByDesignerName<CCSGameRulesProxy>("cs_gamerules").FirstOrDefault()?.GameRules?.WarmupPeriod ?? _isWarmup;
+        private HookResult OnPlayerConnectFull(EventPlayerConnectFull @event, GameEventInfo info)
+        {
+            if (@event.Userid is { IsValid: true, IsBot: false })
+                MarkCurrentMapPlayed();
+
+            return HookResult.Continue;
+        }
 
         private static bool IsMatchEndingWithinConfiguredRounds()
         {

@@ -290,7 +290,7 @@ Built-in maps use `changelevel`, maps with a workshop ID use `host_workshop_map 
 | `VotingSecondLimit` | `30` | Duration of the map vote in seconds (minimum 5) |
 | `CloseVotingMenuAfterVote` | `true` | Close the vote menu after voting (players can use `!revote` to change their vote) |
 | `MapsToShow` | `8` | Number of maps in the vote (also the maximum number of different nominated maps) |
-| `MapsInCoolDown` | `3` | Number of previously played maps excluded from nominations and votes (a map counts as played once a non-warmup round starts on it) |
+| `MapsInCoolDown` | `3` | Number of previously played maps excluded from nominations and votes, in addition to the current map (a map counts as played once a real player is on it, even alone or during warmup) |
 | `MapSortOrder` | `None` | `None` keeps the file unchanged; `Name` sorts alphabetically; `Usage` puts least recently played maps first using GameStatistic's `mapStatistic.json` |
 | `MapListFix` | `true` | When RockTheVote changes to a workshop map whose real map name differs from the name in `maplist.txt`, rename the entry to the real name |
 | `Language` | `en` | Message language |
