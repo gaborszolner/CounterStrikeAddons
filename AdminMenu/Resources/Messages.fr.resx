@@ -169,6 +169,8 @@
   <data name="SortMapsByUsageDisabled" xml:space="preserve"><value>Tri par utilisation désactivé.</value></data>
   <data name="CleanMapFilesDeletedMap" xml:space="preserve"><value>Supprimée : {0} (ID : {1})</value></data>
   <data name="CleanMapFilesStaleAcf" xml:space="preserve"><value>{0} entrées du workshop sans fichiers de carte supprimées de appworkshop_730.acf.</value></data>
+  <data name="CleanMapFilesTotalSize" xml:space="preserve"><value>Les cartes de la liste occupent {0} au total.</value></data>
+  <data name="CleanMapFilesSizeMissing" xml:space="preserve"><value>{0} carte(s) pas encore téléchargée(s), leur taille n'est pas incluse.</value></data>
   <data name="PlayerNoSteam" xml:space="preserve">
     <value>Le joueur n'a pas de connexion Steam : {0}</value>
   </data>

@@ -169,6 +169,8 @@
   <data name="SortMapsByUsageDisabled" xml:space="preserve"><value>उपयोग से क्रमबद्धता बंद।</value></data>
   <data name="CleanMapFilesDeletedMap" xml:space="preserve"><value>हटाया गया: {0} (ID: {1})</value></data>
   <data name="CleanMapFilesStaleAcf" xml:space="preserve"><value>appworkshop_730.acf से मैप फ़ाइलों के बिना {0} वर्कशॉप प्रविष्टियाँ हटाई गईं।</value></data>
+  <data name="CleanMapFilesTotalSize" xml:space="preserve"><value>मैप सूची के मैप कुल {0} जगह लेते हैं।</value></data>
+  <data name="CleanMapFilesSizeMissing" xml:space="preserve"><value>{0} मैप अभी डाउनलोड नहीं हुए हैं, उनका आकार शामिल नहीं है।</value></data>
   <data name="PlayerNoSteam" xml:space="preserve">
     <value>खिलाड़ी का Steam लॉगिन नहीं है: {0}</value>
   </data>

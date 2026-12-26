@@ -101,6 +101,72 @@ namespace AdminMenu
             return ids;
         }
 
+        // Downloaded size of each workshop item from the WorkshopItemsInstalled section.
+        public static Dictionary<string, long> GetInstalledSizes(string content)
+        {
+            var sizes = new Dictionary<string, long>();
+            var sectionStart = content.IndexOf("\"WorkshopItemsInstalled\"", StringComparison.Ordinal);
+            if (sectionStart < 0)
+            {
+                return sizes;
+            }
+
+            var section = GetBlock(content, content.IndexOf('{', sectionStart));
+            foreach (System.Text.RegularExpressions.Match item in System.Text.RegularExpressions.Regex.Matches(section, "\"(\\d+)\"\\s*\\{([^{}]*)\\}"))
+            {
+                var size = System.Text.RegularExpressions.Regex.Match(item.Groups[2].Value, "\"size\"\\s+\"(\\d+)\"");
+                if (size.Success && long.TryParse(size.Groups[1].Value, out var bytes))
+                {
+                    sizes[item.Groups[1].Value] = bytes;
+                }
+            }
+            return sizes;
+        }
+
+        public static (long TotalBytes, int MissingCount) GetMapListSize(IEnumerable<string> workshopIds, IReadOnlyDictionary<string, long> installedSizes)
+        {
+            long total = 0;
+            int missing = 0;
+            foreach (var id in workshopIds.Distinct())
+            {
+                if (installedSizes.TryGetValue(id, out var bytes))
+                    total += bytes;
+                else
+                    missing++;
+            }
+            return (total, missing);
+        }
+
+        public static string FormatSize(long bytes, IFormatProvider? culture = null)
+        {
+            string[] units = ["B", "KB", "MB", "GB", "TB"];
+            double value = bytes;
+            int unit = 0;
+            while (value >= 1024 && unit < units.Length - 1)
+            {
+                value /= 1024;
+                unit++;
+            }
+            return unit == 0 ? $"{bytes} B" : string.Format(culture, "{0:0.0} {1}", value, units[unit]);
+        }
+
+        private static string GetBlock(string content, int braceIndex)
+        {
+            if (braceIndex < 0)
+            {
+                return string.Empty;
+            }
+
+            var depth = 0;
+            for (var i = braceIndex; i < content.Length; i++)
+            {
+                if (content[i] == '{') depth++;
+                else if (content[i] == '}' && --depth == 0)
+                    return content[braceIndex..(i + 1)];
+            }
+            return content[braceIndex..];
+        }
+
         // Removes every `"key" { ... }` block (in any section) from a Valve KeyValues text.
         public static string RemoveAcfBlock(string content, string key)
         {

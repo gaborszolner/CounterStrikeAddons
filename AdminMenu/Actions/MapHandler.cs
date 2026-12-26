@@ -61,6 +61,7 @@ namespace AdminMenu
                 {
                     adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesNothing")}");
                 }
+                PrintMapListSize(adminPlayer);
                 return;
             }
 
@@ -104,6 +105,33 @@ namespace AdminMenu
             foreach (var (name, id) in deletedMaps)
             {
                 adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesDeletedMap", name, id)}");
+            }
+            PrintMapListSize(adminPlayer);
+        }
+
+        // Total downloaded size of the workshop maps in the map list, based on the sizes in appworkshop_730.acf
+        private void PrintMapListSize(CCSPlayerController adminPlayer)
+        {
+            try
+            {
+                if (!File.Exists(_workshopAcfFilePath))
+                {
+                    return;
+                }
+
+                var workshopIds = GetMaps(_mapListFilePath).Values.Where(id => !string.IsNullOrEmpty(id)).Select(id => id!);
+                var sizes = WorkshopFiles.GetInstalledSizes(File.ReadAllText(_workshopAcfFilePath));
+                var (totalBytes, missing) = WorkshopFiles.GetMapListSize(workshopIds, sizes);
+
+                adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesTotalSize", WorkshopFiles.FormatSize(totalBytes, SharedLibrary.Localizer.CurrentCulture))}");
+                if (missing > 0)
+                {
+                    adminPlayer.PrintToChat($"{PluginPrefix} {Msg.Get("CleanMapFilesSizeMissing", missing)}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger?.LogError($"{PluginPrefix} Error calculating map list size from '{_workshopAcfFilePath}': {ex.Message}");
             }
         }
 

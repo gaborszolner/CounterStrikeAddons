@@ -143,6 +143,94 @@ namespace _unitTests.AdminMenu
             Assert.AreEqual("\"Root\"\n{\n\t\"manifest\"\t\t\"123\"\n}", result);
         }
 
+        [TestMethod]
+        public void RemoveItemsFromAcf_RemovesEveryItemFromBothSections()
+        {
+            var original = File.ReadAllText(_acfPath);
+            var ids = WorkshopFiles.GetAcfItemIds(original);
+            Assert.IsNotEmpty(ids);
+
+            foreach (var id in ids)
+            {
+                File.WriteAllText(_acfPath, original);
+
+                WorkshopFiles.RemoveItemsFromAcf(_acfPath, [id]);
+
+                var after = File.ReadAllText(_acfPath);
+                Assert.AreEqual(0, CountBlocks(GetSection(after, "WorkshopItemsInstalled"), id), $"{id} left in WorkshopItemsInstalled");
+                Assert.AreEqual(0, CountBlocks(GetSection(after, "WorkshopItemDetails"), id), $"{id} left in WorkshopItemDetails");
+                Assert.AreEqual(after.Count(c => c == '{'), after.Count(c => c == '}'));
+            }
+        }
+
+        [TestMethod]
+        public void CleanupPaths_RemoveEntryFromBothSections()
+        {
+            Directory.CreateDirectory(Path.Combine(_contentDirectory, KeptId));
+            Directory.CreateDirectory(Path.Combine(_contentDirectory, DeletedId));
+
+            // Clean map files: orphan folder deletion, then stale entry removal
+            WorkshopFiles.DeleteWorkshopMap(_contentDirectory, _acfPath, DeletedId);
+            WorkshopFiles.RemoveStaleAcfEntries(_contentDirectory, _acfPath);
+
+            var after = File.ReadAllText(_acfPath);
+            var installed = GetSection(after, "WorkshopItemsInstalled");
+            var details = GetSection(after, "WorkshopItemDetails");
+            Assert.AreEqual(0, CountBlocks(installed, DeletedId));
+            Assert.AreEqual(0, CountBlocks(details, DeletedId));
+            CollectionAssert.AreEqual(new[] { KeptId }, WorkshopFiles.GetAcfItemIds(installed));
+            CollectionAssert.AreEqual(new[] { KeptId }, WorkshopFiles.GetAcfItemIds(details));
+        }
+
+        [TestMethod]
+        public void GetInstalledSizes_ReadsSizesFromInstalledSection()
+        {
+            var content = File.ReadAllText(_acfPath);
+
+            var sizes = WorkshopFiles.GetInstalledSizes(content);
+
+            CollectionAssert.AreEquivalent(WorkshopFiles.GetAcfItemIds(GetSection(content, "WorkshopItemsInstalled")), sizes.Keys.ToList());
+            var block = System.Text.RegularExpressions.Regex.Match(GetSection(content, "WorkshopItemsInstalled"), $"\"{DeletedId}\"\\s*\\{{[^}}]*\"size\"\\s+\"(\\d+)\"");
+            Assert.AreEqual(long.Parse(block.Groups[1].Value), sizes[DeletedId]);
+        }
+
+        [TestMethod]
+        public void GetMapListSize_SumsKnownMapsAndCountsMissingOnes()
+        {
+            var sizes = new Dictionary<string, long> { ["1"] = 100, ["2"] = 250, ["3"] = 1000 };
+
+            var (total, missing) = WorkshopFiles.GetMapListSize(["1", "2", "2", "99"], sizes);
+
+            Assert.AreEqual(350, total);
+            Assert.AreEqual(1, missing);
+        }
+
+        [TestMethod]
+        [DataRow(512L, "512 B")]
+        [DataRow(1536L, "1.5 KB")]
+        [DataRow(1727925085L, "1.6 GB")]
+        [DataRow(32052218670L, "29.9 GB")]
+        public void FormatSize_UsesLargestFittingUnit(long bytes, string expected)
+        {
+            Assert.AreEqual(expected, WorkshopFiles.FormatSize(bytes, System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        private static string GetSection(string content, string section)
+        {
+            var start = content.IndexOf($"\"{section}\"", StringComparison.Ordinal);
+            Assert.IsGreaterThanOrEqualTo(0, start, $"{section} section is missing");
+            var brace = content.IndexOf('{', start);
+            var depth = 0;
+            for (var i = brace; i < content.Length; i++)
+            {
+                if (content[i] == '{') depth++;
+                else if (content[i] == '}' && --depth == 0)
+                    return content[brace..(i + 1)];
+            }
+            Assert.Fail($"{section} section is not closed");
+            return string.Empty;
+        }
+
         private static int CountBlocks(string content, string id)
             => System.Text.RegularExpressions.Regex.Matches(content, $"\"{id}\"\\s*\\{{").Count;
     }

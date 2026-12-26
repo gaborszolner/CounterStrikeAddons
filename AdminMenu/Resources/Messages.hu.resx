@@ -506,6 +506,12 @@
   <data name="CleanMapFilesStaleAcf" xml:space="preserve">
     <value>{0} pályafájl nélküli workshop bejegyzés törölve az appworkshop_730.acf fájlból.</value>
   </data>
+  <data name="CleanMapFilesTotalSize" xml:space="preserve">
+    <value>A pályalistában szereplő pályák összesen {0} helyet foglalnak.</value>
+  </data>
+  <data name="CleanMapFilesSizeMissing" xml:space="preserve">
+    <value>{0} pálya még nincs letöltve, ezek mérete nincs benne az összegben.</value>
+  </data>
   <data name="PlayerNoSteam" xml:space="preserve">
     <value>A játékosnak nincs Steam-bejelentkezése: {0}</value>
   </data>

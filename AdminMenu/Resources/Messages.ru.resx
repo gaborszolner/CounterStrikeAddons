@@ -169,6 +169,8 @@
   <data name="SortMapsByUsageDisabled" xml:space="preserve"><value>Сортировка по использованию выключена.</value></data>
   <data name="CleanMapFilesDeletedMap" xml:space="preserve"><value>Удалено: {0} (ID: {1})</value></data>
   <data name="CleanMapFilesStaleAcf" xml:space="preserve"><value>Из appworkshop_730.acf удалено записей мастерской без файлов карты: {0}.</value></data>
+  <data name="CleanMapFilesTotalSize" xml:space="preserve"><value>Карты из списка занимают всего {0}.</value></data>
+  <data name="CleanMapFilesSizeMissing" xml:space="preserve"><value>Карт ещё не скачано: {0}, их размер не учтён.</value></data>
   <data name="PlayerNoSteam" xml:space="preserve">
     <value>У игрока нет входа в Steam: {0}</value>
   </data>
